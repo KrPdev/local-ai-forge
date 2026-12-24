@@ -59,13 +59,15 @@ Mesuré le 24 décembre 2026 sur un seul ordinateur : Windows 11, Ryzen 5 5500, 
 |---|---|
 | Parcours complet en simulation, Windows et Ubuntu 24.04, même adaptateur au bit près sur les deux | Testé |
 | Entraînement LoRA avec Transformers, PEFT et TRL sur processeur, minuscule réseau Qwen2 | Testé |
-| Arrêt, reprise et récupération après un plantage, avec le même adaptateur qu'un entraînement ininterrompu | Testé |
+| Arrêt, reprise et récupération après un plantage, avec le même adaptateur qu'un entraînement ininterrompu : simulation et processeur | Testé |
+| Reprise sur la carte graphique après un arrêt brutal | Testé une fois. L'adaptateur est proche, pas identique : deux essais sur une carte diffèrent déjà sans aucun arrêt. |
 | Refus des données, modèles, points de reprise et exports abîmés | Testé |
 | LoRA avec Qwen2.5-0.5B-Instruct sur une RTX 4060 : téléchargement, entraînement, évaluation, export | Testé une fois |
 | QLoRA (4 bits) avec le même modèle | Testé une fois : de 4 à 21 sur 72, deux garde-fous en échec |
 | Un gain démontré sur un modèle publié : de 5 à 28 verdicts justes sur 72, intervalle de +15 à +49 points, **avec un garde-fou en échec** | Un essai |
 | La même chose sur un autre ordinateur, une autre carte ou un autre système | **Non testé** |
-| macOS | **Non testé** |
+| macOS : simulation et serveur de l'interface | 459 tests automatiques réussis sur une machine de GitHub. Jamais essayé par une personne. |
+| macOS : entraînement | Non disponible |
 | Modèles autres que Qwen2, par exemple de type Llama | **Non testé** |
 
 Le jeu fourni, Forge Diagnostic, contient 284 exemples d'installations d'IA locale en panne. Après cinq minutes d'entraînement, Qwen2.5-0.5B passe de 5 à 28

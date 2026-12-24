@@ -61,7 +61,10 @@ def test_nothing_is_downloaded_without_consent(run, demo, monkeypatch):
     monkeypatch.setattr("sys.stdin", open(os.devnull, encoding="utf-8"))
     text = run("model", "download", "qwen2.5-0.5b-instruct", code=3)
     assert "1.00 GB" in text and "huggingface.co" in text
-    assert "0.23 GB" in run("env", "install", "cpu", code=3) or sys.platform != "win32"
+    if sys.platform == "darwin":
+        assert "system_not_supported" in run("env", "install", "cpu", code=1)
+    else:
+        assert "0.23 GB" in run("env", "install", "cpu", code=3) or sys.platform != "win32"
     assert not [j for j in json.loads(run("--json", "jobs")) if j["kind"] in ("fetch_model", "create_env")]
 
 

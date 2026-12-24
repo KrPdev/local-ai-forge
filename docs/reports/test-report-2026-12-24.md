@@ -6,7 +6,7 @@ One computer: Windows 11, Ryzen 5 5500, 17 GB of memory, RTX 4060 with 8.6 GB, P
 
 | Run | Result | State of the code |
 |---|---|---|
-| Windows, Python 3.13, everything except real trainings | 460 passed, 1 skipped | current |
+| Windows, Python 3.13, everything except real trainings | 464 passed, 1 skipped | current |
 | Windows, real trainings on the processor (`tests/test_training.py`) | 11 passed in 147 s | current |
 | Ubuntu 24.04, everything except real trainings | 457 passed, 4 skipped | before the test of the launcher was added |
 | Windows, Python 3.11.18 and 3.14.11, everything except real trainings | 459 passed, 1 skipped with each | before the test of the launcher was added |
@@ -108,6 +108,21 @@ in Git: corrected, with a test.
 Another program held the card (0.45 GB free) and Windows could promise 1.85 GB only. The preflight blocked both, named the two reasons, and `train` started nothing. A shortage
 *during* a training on the card was not provoked.
 
+## Resume on the graphics card
+
+The training of the first run was started again with the same seed, then stopped at step 31 from a second terminal. That revealed a defect: both programs recorded the cancellation,
+the supervising one failed, and its worker was stopped without saving. Corrected, with a test. So the resume started from the checkpoint of step 20, as after a crash, and
+finished at step 72 with every proof: loss 0.549 to 0.045, validation 0.058.
+
+The adapter is **not identical** to the one of the first run: largest difference between two weights 0.0023. The stop is not the cause. The losses of the two runs already differed at
+step 11, before it (0.2632 and 0.2645): on this card, the same seed does not give the same numbers twice. On the processor and in simulation it does.
+
+## Continuous integration
+
+First run on GitHub, 2026-12-24: Windows and Ubuntu passed with Python 3.11 and 3.14. macOS failed, because the free memory was read from a file that only Linux has: the application
+could not even start its simulation there. Corrected. Second run: 459 passed on
+macOS, and 2 failed because they did not expect the new refusal to train there. The tests were corrected; the next run has to confirm it.
+
 ## Not tested
 
-Resume and memory shortage on a graphics card, a second seed, another card or computer, models other than Qwen2, Linux with a graphics card, macOS, continuous integration.
+A clean stop on a graphics card since the correction above, a memory shortage during a training on a card, a second seed (seed 1 is trained, its evaluation was not finished), another card or computer, models other than Qwen2, Linux with a graphics card.

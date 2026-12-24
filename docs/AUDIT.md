@@ -28,7 +28,7 @@ project has used it yet.
 | Dataset | PASS | Sensitive data: patterns only. It does not recognise a name. |
 | Model | PASS | Real download of 1 GB checked file by file. Llama types: **not tested**. |
 | Preflight | PASS | Calibrated with one model on one card |
-| Training | PASS | LoRA and QLoRA. Resume is tested on the processor, **not on the card**. |
+| Training | PASS | LoRA and QLoRA. Resume after a brutal stop works on the card. There, the same seed does not give the same adapter to the last bit. |
 | Evaluation | PASS | One answer at a time: 18 minutes for 396 answers on the card. Slow. |
 | Export | PASS | Safetensors only. Merge and GGUF: absent, and the application says so. |
 
@@ -42,8 +42,8 @@ project has used it yet.
 | Forge Diagnostic: 100 to 300 cases, families separated, frozen splits, out-of-distribution test | PASS | 284 cases, 102 families. One author: see the limits in `DATASET.md`. |
 | Criteria fixed before the training | PASS | Hashed with the training job |
 | MIT code, separate notices, English and French README, tutorials, screenshots | PASS | Screenshots come from the running application |
-| Continuous integration | NOT TESTED | The file exists, it never ran |
-| macOS, other graphics cards, other computers | NOT TESTED | |
+| Continuous integration | PARTIAL | Windows and Ubuntu green with Python 3.11 and 3.14. macOS: 459 tests passed and 2 failed, because they did not expect the refusal to train there. Corrected, to be confirmed by the next run. |
+| Other graphics cards, other computers | NOT TESTED | Training on macOS does not exist and is refused with a message |
 | Portable Windows package | FAIL | Not done (P1). Python must be installed. |
 | Comparison with Unsloth, Axolotl or LLaMA-Factory on speed or quality | NOT TESTED | No claim is made |
 
@@ -61,8 +61,9 @@ of rules on new situations. The interest is the measure, not this model.
 2. The corpus, the policy and the rules come from the same author. A second author would find missing situations.
 3. Contradictory evidence is never recognised by the adapter (0 of 9), and false proofs remain above the limit.
 4. The evaluation is slow, because it asks one question at a time.
-5. The interface has no automatic test in a browser. That is how invisible buttons went unnoticed.
-6. Something on the development computer disturbs local HTTP traffic. The application now works around it, the cause is not identified.
+5. On the graphics card, two trainings with the same seed differ slightly: the recipe alone does not give the adapter back.
+6. The interface has no automatic test in a browser. That is how invisible buttons went unnoticed.
+7. Something on the development computer disturbs local HTTP traffic. The application now works around it, the cause is not identified.
 
 ## Functions that really exist
 
@@ -78,7 +79,6 @@ resume, evaluation against prompt, rules and closest example, report, export, im
 | Three seeds for the same recipe, reported together | The report shows the spread between trainings | Codex |
 | Evaluation in batches, with proof that the texts are identical | Same texts, at least 3 times faster | Codex |
 | 60 new test families written by another author | Corpus 1.2.0, new fingerprint, rules unchanged | A person, or Gemini with a human check |
-| First public run of the continuous integration, including macOS | Three green systems | Owner, then Codex |
 | GGUF export with a new evaluation after conversion | The converted file is evaluated like the adapter | Codex |
 | Llama-type models | One model trained, reloaded, evaluated | Codex |
 | Portable Windows package | Runs on a computer without Python | Codex |

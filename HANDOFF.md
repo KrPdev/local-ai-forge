@@ -15,7 +15,7 @@ Everything of the first priority exists and works: application, command line, lo
 Read `docs/AUDIT.md` for PASS or FAIL by criterion, and `docs/reports/test-report-2026-12-24.md` for the numbers. Four independent reviews were done and corrected:
 `docs/checkpoints/08-reviews.md` and `09-first-use.md`.
 
-The first commit is local. There is no remote and nothing was published: the owner decides.
+The repository `KrPdev/local-ai-forge` is on GitHub and **private**. Making it public needs the explicit agreement of the owner.
 
 ## Workspaces on this computer
 
@@ -57,4 +57,4 @@ On this machine `python` is the empty Microsoft Store placeholder: use `py -3` o
 
 ## Last complete run
 
-Windows, Python 3.13, everything except real trainings, evening of 2026-12-24: 460 passed, 1 skipped.
+Windows, Python 3.13, everything except real trainings, night of 2026-12-24: 464 passed, 1 skipped.

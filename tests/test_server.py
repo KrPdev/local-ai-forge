@@ -6,6 +6,7 @@ import json
 import os
 import secrets
 import socket
+import sys
 import threading
 import time
 
@@ -231,7 +232,7 @@ def test_import_a_file_and_decide(server):
 
 
 def test_consent_is_needed_for_every_download(server):
-    for path in ("/environments/cuda/install", "/models/download"):
+    for path in ("/environments/cuda/install", "/models/download")[sys.platform == "darwin" :]:  # no environment to install on macOS
         status, body, _ = ask(server, "POST", f"/api/v1{path}", {"slug": "qwen2.5-0.5b-instruct"})
         assert (status, body["error"]["code"]) == (400, "consent_needed")
         assert body["error"]["details"]["download_bytes"] > 900_000_000

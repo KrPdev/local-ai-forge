@@ -57,13 +57,15 @@ Measured on 2026-12-24 on one computer: Windows 11, Ryzen 5 5500, 17 GB of memor
 |---|---|
 | Complete path in simulation, Windows and Ubuntu 24.04, same adapter to the last bit on both | Tested |
 | LoRA training with Transformers, PEFT and TRL on the processor, tiny Qwen2 network | Tested |
-| Stop, resume and crash recovery that give the same adapter as an uninterrupted training | Tested |
+| Stop, resume and crash recovery, with the same adapter as an uninterrupted training: simulation and processor | Tested |
+| Resume on the graphics card after a brutal stop | Tested once. The adapter is close, not identical: two runs on a card already differ without any stop. |
 | Refusal of damaged data, models, checkpoints and exports | Tested |
 | LoRA with Qwen2.5-0.5B-Instruct on an RTX 4060: download, training, evaluation, export | Tested once |
 | QLoRA (4 bits) with the same model | Tested once: 4 to 21 of 72, two failed safeguards |
 | A demonstrated gain on a published model: 5 to 28 right verdicts of 72, interval +15 to +49 points, **with one failed safeguard** | One run |
 | The same on another computer, card or operating system | **Not tested** |
-| macOS | **Not tested** |
+| macOS: simulation and interface server | 459 automatic tests pass on a GitHub machine. Never tried by a person. |
+| macOS: training | Not available |
 | Models other than Qwen2, such as Llama types | **Not tested** |
 
 The bundled dataset, Forge Diagnostic, has 284 examples about broken local AI setups. After five minutes of training, Qwen2.5-0.5B goes from 5 to 28 right
