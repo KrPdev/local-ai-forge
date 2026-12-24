@@ -314,10 +314,10 @@ def test_a_worker_that_starts_late_does_not_work_in_secret(tmp_path):
     first.python_for = lambda job: "missing-python"  # nothing holds the lock, as if the worker had not reached it yet
     job = first.submit("drill", None, {"steps": 2})
     space.store.move_job(job["id"], "running", "worker started")
-    second = Supervisor(space, late_seconds=0.2)
+    second = Supervisor(space, late_seconds=60)
     second.tick()
     assert space.store.get_job(job["id"])["state"] == "running"  # it may still be starting
-    time.sleep(0.4)
+    second.late = 0  # the time is up, whatever the speed of this computer
     second.tick()
     assert space.store.get_job(job["id"])["state"] == "interrupted"
     import subprocess
