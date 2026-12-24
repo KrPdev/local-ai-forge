@@ -420,7 +420,7 @@ class Session:
                 changes[key] = value
             elif key in contracts.default("text.v1") and key not in config["recipe"] and not config["contract"]:
                 raise ForgeError("invalid_contract", f"{key!r} is a criterion.", "Choose a dataset and a model first: the criteria depend on them.")
-            elif config["contract"] and key in config["contract"]:
+            elif config["contract"] and key in config["contract"] and key not in config["recipe"]:  # `seed` means the one of the training
                 changes.setdefault("contract", dict(config["contract"]))[key] = value
             else:
                 changes.setdefault("recipe", dict(config["recipe"]))[key] = value

@@ -82,6 +82,8 @@ def test_settings_from_the_command_line(run, demo):
     changed = json.loads(run("--json", "project", "set", copy["id"], "epochs=3", "learning_rate=1.5"))
     assert (changed["config"]["recipe"]["epochs"], changed["config"]["recipe"]["learning_rate"]) == (3, 1.5)
     assert "epochs" in run("project", "set", copy["id"], "epochs=many", code=1)
+    seeded = json.loads(run("--json", "project", "set", copy["id"], "seed=7"))["config"]  # both the recipe and the criteria have a seed
+    assert (seeded["recipe"]["seed"], seeded["contract"]["seed"]) == (7, copy["config"]["contract"]["seed"])
 
 
 def test_train_evaluate_export_step_by_step(run, demo, tmp_path):
