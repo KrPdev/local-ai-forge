@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "local-ai-forge"
+version = "0.1.0rc1"
+description = "Know what fits. Train locally. Prove what improved. A local lab for LoRA fine-tuning on an ordinary PC."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.11"
+authors = [{ name = "KrPdev" }]
+keywords = ["fine-tuning", "lora", "qlora", "local-ai", "evaluation", "llm"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Environment :: Web Environment",
+  "Intended Audience :: Developers",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# The orchestrator, the CLI, the interface and the offline demo use the standard library only.
+# PyTorch and friends live in a separate, locked environment (see environments/locks).
+dependencies = []
+
+[project.scripts]
+laforge = "local_ai_forge.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.9"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/local_ai_forge"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = "-q --strict-markers"
+markers = [
+  "worker: needs the locked CPU training environment (laforge env create cpu)",
+  "gpu: needs CUDA, a downloaded model and explicit consent; never runs by default",
+]
+
+[tool.ruff]
+line-length = 160
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "S", "RUF"]
+ignore = [
+  "S101",   # assertions are the point of tests
+  "S603",   # subprocess is always called with an argument list, never a shell (tested)
+  "RUF001", "RUF002", "RUF003", # typographic characters are intended in French strings
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "B011"]
+"tools/**" = ["S"]

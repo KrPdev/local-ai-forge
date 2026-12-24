@@ -1,0 +1,46 @@
+/* Graphite holds the work, copper is heat (work in progress), verdigris is copper that has settled (verified). */
+@font-face { font-family: "Sofia Sans"; src: url("/fonts/sofia-sans.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Sofia Sans Condensed"; src: url("/fonts/sofia-sans-condensed.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  --page: #282c2e; --panel: #32373a; --raised: #3a4043; --hair: #4b5257; --line: #868f95;
+  --text: #eceeee; --muted: #b7bfc3;
+  --copper: #e09a6a; --copper-deep: #c8773f; --on-copper: #1f1712;
+  --verdigris: #7cc4b2; --red: #f29a8f; --brass: #e0bc66; --steel: #4f93d2; --steel-text: #93bfe8;
+  --shade: rgb(0 0 0 / 0.35);
+  --body: "Sofia Sans", "Bahnschrift", "DIN Alternate", system-ui, sans-serif;
+  --head: "Sofia Sans Condensed", "Bahnschrift SemiCondensed", "DIN Condensed", system-ui, sans-serif;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #dfe3e4; --panel: #f1f3f3; --raised: #ffffff; --hair: #c3cacd; --line: #707b80;
+  --text: #1d2325; --muted: #4c575c;
+  --copper: #8e4a1e; --copper-deep: #9a5426; --on-copper: #ffffff;
+  --verdigris: #1a6355; --red: #9e2f25; --brass: #6e5100; --steel: #2468ae; --steel-text: #1f5a97;
+  --shade: rgb(29 35 37 / 0.2);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 100%; -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+body { margin: 0; background: var(--page); color: var(--text); font: 400 1rem/1.5 var(--body); font-variant-numeric: tabular-nums; }
+h1, h2, h3, h4 { font-family: var(--head); font-weight: 600; line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: 2.25rem; letter-spacing: -0.005em; }
+h2 { font-size: 1.625rem; }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.0625rem; }
+p, ul, ol, dl, dd, figure, pre, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+code, pre, .hash { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.875em; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: none; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 1rem; top: -4rem; background: var(--text); color: var(--page); padding: 0.5rem 1rem; z-index: 20; }
+.skip:focus { top: 0.5rem; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

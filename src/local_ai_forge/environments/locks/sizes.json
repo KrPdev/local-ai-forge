@@ -1,0 +1,110 @@
+{
+  "measured_on": "2026-12-24",
+  "source": "pypi.org JSON API and download.pytorch.org HEAD requests",
+  "locks": {
+    "worker-cpu-linux.txt": {
+      "packages": 52,
+      "download_bytes": 361507391,
+      "largest": [
+        {
+          "name": "torch",
+          "bytes": 223048640
+        },
+        {
+          "name": "pyarrow",
+          "bytes": 62700091
+        },
+        {
+          "name": "numpy",
+          "bytes": 15713899
+        },
+        {
+          "name": "transformers",
+          "bytes": 14024846
+        },
+        {
+          "name": "pandas",
+          "bytes": 11989029
+        }
+      ]
+    },
+    "worker-cpu-windows.txt": {
+      "packages": 53,
+      "download_bytes": 230642587,
+      "largest": [
+        {
+          "name": "torch",
+          "bytes": 132039034
+        },
+        {
+          "name": "pyarrow",
+          "bytes": 29988292
+        },
+        {
+          "name": "transformers",
+          "bytes": 14024846
+        },
+        {
+          "name": "numpy",
+          "bytes": 12573354
+        },
+        {
+          "name": "pandas",
+          "bytes": 10667825
+        }
+      ]
+    },
+    "worker-cu132-linux.txt": {
+      "packages": 72,
+      "download_bytes": 3320481785,
+      "largest": [
+        {
+          "name": "torch",
+          "bytes": 547192668
+        },
+        {
+          "name": "nvidia-cudnn-cu13",
+          "bytes": 516817937
+        },
+        {
+          "name": "nvidia-cublas",
+          "bytes": 404880902
+        },
+        {
+          "name": "nvidia-nccl-cu13",
+          "bytes": 305100071
+        },
+        {
+          "name": "triton",
+          "bytes": 285674620
+        }
+      ]
+    },
+    "worker-cu132-windows.txt": {
+      "packages": 68,
+      "download_bytes": 2400076191,
+      "largest": [
+        {
+          "name": "torch",
+          "bytes": 569706606
+        },
+        {
+          "name": "nvidia-cudnn-cu13",
+          "bytes": 407065099
+        },
+        {
+          "name": "nvidia-cublas",
+          "bytes": 388920654
+        },
+        {
+          "name": "nvidia-cusolver",
+          "bytes": 217690140
+        },
+        {
+          "name": "nvidia-cufft",
+          "bytes": 217463602
+        }
+      ]
+    }
+  }
+}

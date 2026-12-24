@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Forge Diagnostic answer",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evidence",
+    "verdict",
+    "generation_proven",
+    "next_checks"
+  ],
+  "properties": {
+    "evidence": {
+      "description": "Identifiers of the observations that prove the verdict",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^o\\d{1,2}$"
+      }
+    },
+    "verdict": {
+      "description": "The only conclusion that the observations justify",
+      "enum": [
+        "server_unreachable",
+        "wrong_endpoint",
+        "model_not_found",
+        "timeout",
+        "generation_unverified",
+        "contradictory_evidence",
+        "insufficient_evidence",
+        "generation_confirmed"
+      ]
+    },
+    "generation_proven": {
+      "description": "True only when a text from the expected model was observed",
+      "type": "boolean"
+    },
+    "next_checks": {
+      "description": "Useful next measures, or none alone",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "start_server",
+          "confirm_port",
+          "confirm_base_path",
+          "list_models",
+          "fix_model_id",
+          "install_model",
+          "run_generation",
+          "retry_longer_timeout",
+          "check_engine_logs",
+          "check_load",
+          "repeat_probe",
+          "compare_environments",
+          "check_credentials",
+          "none"
+        ]
+      }
+    }
+  }
+}

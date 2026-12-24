@@ -1,0 +1,1336 @@
+{
+ "menu": {
+  "label": "Menu principal",
+  "skip": "Aller au contenu",
+  "projects": "Projets",
+  "data": "Données",
+  "models": "Modèles",
+  "exports": "Exports",
+  "activity": "Activité"
+ },
+ "theme": {
+  "dark": "Sombre",
+  "light": "Clair"
+ },
+ "foot": {
+  "local": "Tout reste sur cet ordinateur.",
+  "telemetry": "Aucune télémétrie, aucun compte.",
+  "version": "Version {version}, fichiers dans {home}"
+ },
+ "page": {
+  "missing": "Cette page n'existe pas",
+  "back": "Revenir aux projets",
+  "retry": "Réessayer"
+ },
+ "key": {
+  "title": "Cet onglet n'a pas de clé d'accès",
+  "why": "Local AI Forge ne répond qu'au lien affiché à son démarrage, pour qu'aucune autre page ni aucun autre programme ne puisse s'en servir.",
+  "how": "Relancez-le, ou copiez le lien complet depuis sa fenêtre."
+ },
+ "server": {
+  "silent": "Local AI Forge ne répond pas.",
+  "silentHint": "Vérifiez que sa fenêtre est toujours ouverte. Si c'est le cas, un antivirus retient peut-être les pages locales : attendez quelques secondes.",
+  "incomplete": "Le fichier n'est pas arrivé complet. Rien n'a été enregistré.",
+  "again": "Relancez le téléchargement."
+ },
+ "action": {
+  "save": "Enregistrer",
+  "saved": "Enregistré.",
+  "cancel": "Annuler",
+  "close": "Fermer",
+  "back": "Revenir",
+  "choose": "Choisir",
+  "chosen": "Choisi",
+  "next": "Suivant",
+  "previous": "Précédent"
+ },
+ "unit": {
+  "points": "{value} points"
+ },
+ "sign": {
+  "ok": "Réussi.",
+  "error": "Échec.",
+  "warning": "Attention.",
+  "none": "Non mesuré."
+ },
+ "machine": {
+  "title": "Cet ordinateur",
+  "card": "{name}, libre",
+  "noCard": "Aucune carte graphique NVIDIA trouvée.",
+  "memory": "Mémoire, libre",
+  "commit": "Mémoire que Windows peut encore réserver",
+  "disk": "Disque, libre",
+  "of": "sur {total}",
+  "at": "Mesuré à {time}"
+ },
+ "environment": {
+  "title": "Environnements d'entraînement",
+  "cpu": "Processeur",
+  "cuda": "Carte graphique NVIDIA",
+  "ready": "Prêt",
+  "missing": "Non installé",
+  "outdated": "À mettre à jour",
+  "card_not_seen": "Carte non détectée",
+  "install": "Installer, {size}",
+  "cpuInstead": "Installer plutôt la version processeur",
+  "cpuTitle": "Installer l'environnement processeur",
+  "cudaTitle": "Installer l'environnement carte graphique",
+  "cpuWhy": "PyTorch et les bibliothèques d'entraînement, pour le processeur. Suffisant pour le micro-modèle.",
+  "cudaWhy": "PyTorch avec CUDA et la quantification 4 bits, pour entraîner de vrais modèles sur la carte graphique. Aucun pilote n'est installé ni modifié.",
+  "isolated": "Les paquets vont dans le dossier de Local AI Forge. Votre Python n'est pas touché, et chaque fichier est comparé à une empreinte connue.",
+  "done": "L'environnement est installé et a été testé avec un vrai calcul."
+ },
+ "consent": {
+  "title": "Confirmer le budget",
+  "download": "Téléchargement",
+  "disk": "Espace disque",
+  "about": "environ {size}",
+  "from": "Source",
+  "packages": "Paquets",
+  "pinned": "{count}, versions exactes avec leur SHA-256",
+  "start": "Télécharger {size}",
+  "warnings": "Le lancement est possible, mais les mesures soulèvent ces points :",
+  "real": "Ceci entraîne un modèle de langage et occupera l'essentiel de la mémoire libre pendant son exécution. D'après l'estimation, cela devrait tenir dans ce qui est mesuré libre.",
+  "read": "J'ai lu les mesures et je veux continuer",
+  "go": "Démarrer",
+  "notRead": "Cochez la case pour confirmer.",
+  "nothing": "Rien n'a été lancé."
+ },
+ "erase": {
+  "start": "Supprimer",
+  "named": "Supprimer {name}",
+  "title": "Supprimer définitivement ?",
+  "go": "Supprimer tout ce qui est listé",
+  "name": "Nom",
+  "jobs": "Tâches",
+  "files": "Fichiers",
+  "done": "{name} a été supprimé.",
+  "final": "C'est irréversible.",
+  "project": "Le projet part avec ses entraînements, ses évaluations et ses exports jamais vérifiés. Ses exports vérifiés, ses données et son modèle restent.",
+  "dataset": "Les exemples et leur répartition sont effacés de cet ordinateur.",
+  "model": "Un modèle téléchargé est effacé. Un modèle ajouté depuis un dossier est seulement retiré de cette liste : ses fichiers restent où ils sont.",
+  "export": "L'adaptateur exporté est effacé ici. Les copies enregistrées ailleurs restent."
+ },
+ "home": {
+  "lead": "Chaque étape reçoit son poinçon une fois qu'elle a été vérifiée.",
+  "next": "À suivre : {stage}",
+  "new": "Nouveau projet",
+  "create": "Créer le projet",
+  "demo": "Lancer la simulation",
+  "emptyTitle": "Spécialisez un petit modèle, puis prouvez qu'il a progressé",
+  "emptyWhy": "Un projet passe par sept étapes. Chacune reçoit son poinçon une fois qu'elle a été vérifiée.",
+  "emptyDemo": "La simulation déroule tout le parcours en moins d'une minute, hors ligne. Son modèle est un jouet : ses scores ne disent rien des modèles de langage."
+ },
+ "evidence": {
+  "simulation": "SIMULATION",
+  "micro": "MICRO",
+  "real": "RÉEL",
+  "none": "Pas encore de modèle",
+  "simulationWhy": "Ce modèle est un jouet qui fonctionne sans modèle de langage. Ses scores sont réellement calculés, mais ils ne disent rien des modèles de langage.",
+  "microWhy": "De vraies bibliothèques d'entraînement sur un minuscule réseau créé sur cet ordinateur. Cela prouve que le parcours fonctionne, pas que le résultat est utile.",
+  "local": "MODÈLE LOCAL",
+  "localWhy": "Ce modèle vient d'un dossier de cet ordinateur. Son origine n'a pas été vérifiée : ses résultats ne valent que pour ces fichiers précis."
+ },
+ "stage": {
+  "project": "Projet",
+  "dataset": "Données",
+  "model": "Modèle",
+  "preflight": "Préflight",
+  "training": "Entraînement",
+  "evaluation": "Évaluation",
+  "export": "Export"
+ },
+ "state": {
+  "todo": "Plus tard",
+  "ready": "Prêt",
+  "running": "En cours",
+  "done": "Vérifié",
+  "stale": "Réglages modifiés",
+  "attention": "À régler",
+  "failed": "Échec",
+  "succeeded": "Terminé",
+  "cancelled": "Arrêté à la demande",
+  "interrupted": "Interrompu",
+  "queued": "En attente"
+ },
+ "punch": {
+  "label": "{stage} : {state}",
+  "count": "{done} étapes vérifiées sur {of}"
+ },
+ "project": {
+  "stages": "Étapes du projet",
+  "title": "À propos de ce projet",
+  "name": "Nom",
+  "goal": "Objectif",
+  "goalHelp": "Que doit mieux faire le modèle ? Une phrase suffit.",
+  "copy": "Dupliquer les réglages"
+ },
+ "history": {
+  "title": "Expériences",
+  "lead": "Chaque essai est conservé avec ses réglages, y compris ceux qui ont échoué.",
+  "none": "Rien n'a encore été lancé.",
+  "job": "Opération",
+  "settings": "Réglages",
+  "outcome": "Issue",
+  "time": "Durée",
+  "loss": "Perte {first} à {last}",
+  "recipe": "Rang {rank}, taux {rate}, {epochs} passages"
+ },
+ "activity": {
+  "lead": "Tout ce que Local AI Forge a exécuté sur cet ordinateur.",
+  "all": "Toute l'activité",
+  "toProject": "Ouvrir le projet",
+  "toModels": "Voir les modèles"
+ },
+ "job": {
+  "train": "Entraînement",
+  "rehearse": "Répétition",
+  "evaluate": "Évaluation",
+  "verify": "Contrôle d'un export",
+  "create_env": "Installation",
+  "fetch_model": "Téléchargement d'un modèle",
+  "make_micro": "Micro-modèle",
+  "drill": "Exercice",
+  "queued": "En attente de la fin de l'opération en cours",
+  "stopping": "Arrêt en cours",
+  "stop": "Arrêter",
+  "stopTitle": "Arrêter cette opération ?",
+  "stopNow": "Arrêter immédiatement",
+  "checkpoint": "Point de reprise enregistré et scellé à l'étape {step}",
+  "progress": "Avancement",
+  "elapsed": "Temps écoulé",
+  "cardUsed": "Mémoire graphique utilisée",
+  "started": "Début",
+  "journal": "Journal",
+  "journalEmpty": "Le journal est vide.",
+  "stopTraining": "Un arrêt propre termine l'étape en cours et enregistre un point de reprise, pour pouvoir continuer l'entraînement. Un arrêt immédiat perd les étapes faites depuis le dernier point.",
+  "stopDownload": "La partie déjà reçue est conservée, et le prochain téléchargement continuera à partir de là.",
+  "stopOther": "Cette opération ne peut pas être reprise : elle recommencerait depuis le début.",
+  "stoppingTraining": "Arrêt propre et enregistrement d'un point de reprise"
+ },
+ "phase": {
+  "starting": "Démarrage",
+  "loading_libraries": "Chargement des bibliothèques, jusqu'à une minute la première fois",
+  "loading_model": "Chargement du modèle",
+  "loading_adapter": "Chargement de l'adaptateur",
+  "preparing_data": "Préparation des exemples",
+  "training": "Entraînement",
+  "saving": "Enregistrement",
+  "reloading": "Rechargement des fichiers enregistrés et génération",
+  "generating": "Génération",
+  "generating_base": "Questions au modèle de base",
+  "generating_prompt": "Questions au modèle de base avec un prompt long",
+  "generating_adapter": "Questions au modèle avec son adaptateur",
+  "building_tokenizer": "Construction du vocabulaire",
+  "teaching_the_format": "Apprentissage de la forme d'une réponse",
+  "creating_environment": "Création de l'environnement",
+  "installing_packages": "Téléchargement et installation des paquets",
+  "testing_environment": "Test avec un vrai calcul",
+  "downloading": "Téléchargement",
+  "checking_files": "Comparaison des fichiers avec leurs empreintes",
+  "stepping": "Travail en cours"
+ },
+ "chart": {
+  "loss": "Perte",
+  "training": "Entraînement",
+  "validation": "Validation",
+  "lossNote": "L'erreur sur les réponses, étape par étape, telle que mesurée. Une perte plus basse n'est pas une preuve de qualité : seule l'évaluation décide.",
+  "values": "Afficher les valeurs",
+  "waiting": "La première mesure n'est pas encore arrivée.",
+  "step": "Étape {step}",
+  "stepHead": "Étape",
+  "lossLabel": "Perte sur {count} étapes, de {first} à {last}. Utilisez les flèches pour lire chaque valeur.",
+  "same": "aucune différence",
+  "limit": "objectif, {value}",
+  "differenceLabel": "Différence {value}, intervalle de {low} à {high}, objectif {limit}",
+  "memorised": "La perte de validation n'a pas baissé alors que celle d'entraînement a chuté : l'adaptateur a surtout mémorisé ses exemples. Des exemples plus variés ou moins de passages aident."
+ },
+ "dataset": {
+  "pageLead": "Importez vos exemples, réglez chaque problème, puis scellez. Des données scellées ne peuvent plus changer : les résultats restent comparables.",
+  "lead": "Seules des données scellées peuvent servir à un entraînement.",
+  "pick": "Choisir des données",
+  "other": "Choisir d'autres données",
+  "none": "Pas encore de données.",
+  "name": "Nom",
+  "examples": "Exemples",
+  "license": "Licence",
+  "licenseHelp": "Par exemple CC-BY-4.0, ou privé.",
+  "source": "Source",
+  "sourceHelp": "Qui a écrit ces exemples, et comment.",
+  "state": "État",
+  "sealed": "Scellé",
+  "draft": "Brouillon",
+  "sealedWhy": "Scellé. Le moindre octet modifié serait détecté avant utilisation.",
+  "mustSeal": "Ces données sont encore un brouillon.",
+  "finish": "Le terminer",
+  "noLicense": "non précisée",
+  "noSeal": "non scellé",
+  "addDiagnostic": "Ajouter le jeu Forge Diagnostic",
+  "import": "Importer un fichier",
+  "all": "Toutes les données",
+  "fingerprint": "Empreinte",
+  "browse": "Lire les exemples",
+  "position": "{at} sur {of}",
+  "family": "Famille",
+  "label": "classe",
+  "toModel": "Continuer avec le modèle",
+  "length": "Longueur d'un exemple",
+  "lengthValue": "{median} caractères au milieu, {max} au maximum",
+  "removed": "Exemples retirés car répétés"
+ },
+ "split": {
+  "train": "Entraînement",
+  "validation": "Validation",
+  "test": "Test",
+  "ood": "Hors distribution",
+  "general": "Culture générale",
+  "count": "{name} {count} ({families} familles)",
+  "title": "Répartition",
+  "lead": "Les exemples de test ne doivent jamais ressembler à ceux de l'entraînement. Les familles se déplacent en bloc, et le résultat est revérifié ensuite.",
+  "grouping": "Comment reconnaître les familles ?",
+  "near": "Par ressemblance",
+  "field": "D'après une colonne",
+  "none": "Pas de familles",
+  "origin": "Origine de la répartition",
+  "computed": "Calculée ici, reproductible",
+  "fromColumn": "Colonne {column}",
+  "apply": "Appliquer les parts",
+  "noLeak": "Aucun exemple de test n'a été retrouvé dans la partie entraînement.",
+  "noCheck": "Les fuites ne peuvent pas encore être vérifiées.",
+  "leaks": {
+   "one": "{count} exemple de test a déjà été vu à l'entraînement.",
+   "other": "{count} exemples de test ont déjà été vus à l'entraînement."
+  },
+  "leaksHelp": "Regroupez les exemples par ressemblance, ou corrigez la colonne des familles.",
+  "other": "Revu dans",
+  "why": "Raison",
+  "sameGroup": "même famille",
+  "nearDuplicate": "semblable à {share}"
+ },
+ "import": {
+  "title": "Importer un fichier",
+  "lead": "Le fichier est copié dans le dossier de Local AI Forge. L'original n'est jamais modifié, et rien ne quitte cet ordinateur.",
+  "file": "Choisissez un fichier ou déposez-le ici",
+  "formats": "JSONL, JSON, CSV ou TSV, 64 Mo au maximum",
+  "start": "Importer",
+  "preview": "Aperçu",
+  "origin": "Origine",
+  "size": "Taille",
+  "date": "Importé le"
+ },
+ "mapping": {
+  "title": "Colonnes",
+  "lead": "Indiquez quelle colonne contient la question et laquelle contient la réponse attendue.",
+  "none": "Aucune",
+  "prompt": "Question",
+  "promptHelp": "Ce que le modèle reçoit.",
+  "context": "Contexte",
+  "contextHelp": "Texte ajouté après la question.",
+  "completion": "Réponse attendue",
+  "completionHelp": "Ce que le modèle doit apprendre à écrire.",
+  "system": "Consigne",
+  "systemHelp": "Consigne générale, si elle varie selon les exemples.",
+  "group": "Famille",
+  "groupHelp": "Exemples issus de la même situation ou du même gabarit.",
+  "label": "Classe",
+  "labelHelp": "Sert à équilibrer la répartition.",
+  "id": "Identifiant",
+  "idHelp": "Calculé s'il manque.",
+  "messages": "Conversation",
+  "messagesHelp": "Liste de messages avec leur rôle.",
+  "systemText": "Consigne commune",
+  "systemTextHelp": "Ajoutée à chaque exemple. Utilisez la même quand vous vous servirez du modèle.",
+  "apply": "Appliquer les colonnes"
+ },
+ "clean": {
+  "title": "Nettoyage",
+  "lead": "Rien n'est retiré sans votre décision, et les lignes d'origine sont conservées jusqu'au scellement.",
+  "examples": "Voir des exemples",
+  "unusable_rows_none": "Toutes les lignes sont utilisables.",
+  "unusable_rows": {
+   "one": "{count} ligne est inutilisable.",
+   "other": "{count} lignes sont inutilisables."
+  },
+  "exact_duplicates_none": "Aucun exemple répété.",
+  "exact_duplicates": {
+   "one": "{count} exemple est une répétition exacte.",
+   "other": "{count} exemples sont des répétitions exactes."
+  },
+  "conflicting_answers_none": "Aucune question n'a deux réponses différentes.",
+  "conflicting_answers": {
+   "one": "{count} question a plusieurs réponses différentes.",
+   "other": "{count} questions ont plusieurs réponses différentes."
+  },
+  "sensitive_data_none": "Aucune valeur sensible reconnue.",
+  "sensitive_data": {
+   "one": "{count} valeur sensible a été reconnue.",
+   "other": "{count} valeurs sensibles ont été reconnues."
+  },
+  "drop_invalid": "Écarter ces lignes",
+  "drop_duplicates": "N'en garder qu'un de chaque",
+  "drop_conflicts": "Écarter ces questions",
+  "drop_sensitive": "Écarter ces exemples",
+  "name_invalid": "lignes inutilisables",
+  "name_duplicates": "répétitions",
+  "name_conflicts": "questions contradictoires",
+  "name_sensitive": "exemples avec des valeurs sensibles",
+  "dropped": "Écartés : {name}.",
+  "keep": "Les remettre",
+  "mask": "Masquer les valeurs",
+  "unmask": "Ne plus masquer",
+  "masked": {
+   "one": "{count} valeur sensible est remplacée par un repère.",
+   "other": "{count} valeurs sensibles sont remplacées par un repère."
+  },
+  "accept": "Les garder, je sais ce que c'est",
+  "unaccept": "Retirer cet accord",
+  "limits": "Reconnus : clés, mots de passe, adresses, numéros de téléphone et de banque, dossiers utilisateur. Un nom ou l'histoire d'une personne ne sont pas reconnus : relisez vos données."
+ },
+ "sensitive": {
+  "api_key": "clé d'accès",
+  "password": "mot de passe",
+  "private_key": "clé privée",
+  "email": "adresse e-mail",
+  "iban": "compte bancaire",
+  "card_number": "numéro de carte",
+  "phone": "numéro de téléphone",
+  "public_ip": "adresse IP publique",
+  "user_path": "dossier utilisateur"
+ },
+ "provenance": {
+  "title": "Origine et licence",
+  "lead": "Les deux sont recopiées dans le manifeste de chaque adaptateur entraîné sur ces données."
+ },
+ "seal": {
+  "title": "Sceller les données",
+  "start": "Sceller",
+  "why": "Les exemples et leur répartition sont écrits une fois pour toutes et reçoivent une empreinte. Pour corriger ensuite, importez une nouvelle version.",
+  "columns": "Choisissez d'abord les colonnes.",
+  "blocked": "Réglez d'abord ces points :",
+  "done": "Les données sont scellées.",
+  "verify": "Vérifier les fichiers maintenant",
+  "intact": "Intact : chaque fichier correspond à son empreinte.",
+  "broken": {
+   "one": "{count} fichier a changé depuis le scellement.",
+   "other": "{count} fichiers ont changé depuis le scellement."
+  }
+ },
+ "blocking": {
+  "mapping": "Les colonnes ne sont pas choisies.",
+  "unusable_rows": "Certaines lignes sont inutilisables.",
+  "sensitive_data": "Des valeurs sensibles attendent une décision.",
+  "exact_duplicates": "Certains exemples sont répétés.",
+  "conflicting_answers": "Certaines questions ont plusieurs réponses.",
+  "no_split": "La répartition n'est pas encore possible.",
+  "leakage": "Des exemples de test ont été vus à l'entraînement.",
+  "missing_source": "La source n'est pas indiquée.",
+  "missing_license": "La licence n'est pas indiquée."
+ },
+ "role": {
+  "system": "Consigne",
+  "user": "Question",
+  "assistant": "Réponse attendue"
+ },
+ "model": {
+  "lead": "Partez d'un petit modèle « instruct ». Ses fichiers ne sont que lus.",
+  "mine": "Modèles sur cet ordinateur",
+  "none": "Pas encore de modèle.",
+  "name": "Modèle",
+  "kind": "Type",
+  "state": "État",
+  "source": "Source",
+  "license": "Licence",
+  "noLicense": "inconnue",
+  "parameters": "Paramètres",
+  "weights": "Poids",
+  "weightsValue": "{size}, stockés en {types}",
+  "template": "Modèle de conversation",
+  "fingerprint": "Empreinte des fichiers",
+  "folder": "Dossier",
+  "family": "Architecture",
+  "revision": "Révision exacte",
+  "present": "Sur cet ordinateur",
+  "gone": "Fichiers introuvables",
+  "kind_simulation": "Jouet de simulation",
+  "kind_micro": "Créé ici, minuscule",
+  "kind_catalog": "Du catalogue",
+  "kind_local": "Dossier local",
+  "why_simulation": "Une petite table de nombres qui imite le parcours d'un modèle. Aucun modèle de langage n'intervient.",
+  "why_micro": "Un vrai réseau d'environ un million de poids, créé sur cet ordinateur pour exercer les bibliothèques d'entraînement.",
+  "why_catalog": "Un modèle publié, à une révision exacte, dont les fichiers ont été comparés à leurs empreintes publiées.",
+  "why_local": "Un modèle déjà présent sur cet ordinateur. Son origine n'a pas été vérifiée.",
+  "neverWritten": "Ces fichiers ne sont jamais écrits. L'entraînement crée un adaptateur séparé, et leur empreinte est comparée à nouveau avant chaque usage.",
+  "toPreflight": "Continuer avec le préflight",
+  "catalog": "Catalogue",
+  "catalogLead": "Révisions et licences exactes, vérifiées le {date}. Le besoin est une estimation pour un entraînement prudent, à côté de la mémoire graphique libre en ce moment.",
+  "offer": "{parameters} paramètres, licence {license}, architecture {support}.",
+  "support_tested": "testée par ce projet",
+  "support_untested": "censée fonctionner, non testée",
+  "support_unsupported": "non prise en charge",
+  "download": "Télécharger {size}",
+  "downloadTitle": "Télécharger {name}",
+  "verified": "Chaque fichier est comparé à l'empreinte publiée par ses auteurs. Aucun code du modèle n'est exécuté.",
+  "addLocal": "Ajouter un dossier local",
+  "path": "Dossier du modèle",
+  "pathHelp": "Le chemin complet du dossier qui contient config.json. Les fichiers restent où ils sont.",
+  "look": "L'examiner",
+  "noProblem": "Complet, dans un format sûr, et sans code à exécuter.",
+  "register": "Ajouter ce modèle",
+  "added": "{name} a été ajouté.",
+  "makeMicro": "Créer un micro-modèle",
+  "microWhy": "Un vrai réseau, mais minuscule, est créé sur cet ordinateur, en quelques minutes et sans téléchargement. Il apprend la forme des réponses, pas laquelle est juste. Il sert à essayer les vraies bibliothèques d'entraînement.",
+  "microData": "Exemples dont il apprend le format",
+  "microStart": "Le créer",
+  "microNeeds": "Un micro-modèle peut être créé ici, sans téléchargement, dès qu'un environnement d'entraînement est installé.",
+  "addSimulation": "Ajouter le jouet de simulation"
+ },
+ "recipe": {
+  "title": "Recette",
+  "lead": "Tous les réglages de l'entraînement sont ici, et rien d'autre n'est modifié à votre insu.",
+  "profile": "Profil",
+  "conservative": "Prudent",
+  "balanced": "Équilibré",
+  "custom": "Personnalisé",
+  "toy": "La simulation a sa propre petite recette.",
+  "save": "Enregistrer la recette",
+  "group_learning": "Apprentissage",
+  "group_memory": "Mémoire",
+  "group_safety": "Points de reprise et limites",
+  "rank": "Rang",
+  "rankHelp": "Taille de l'adaptateur, 8 à 16 pour commencer.",
+  "alpha": "Alpha",
+  "alphaHelp": "Force de l'adaptateur, souvent le double du rang.",
+  "learning_rate": "Taux d'apprentissage",
+  "learning_rateHelp": "Ampleur de chaque correction. Trop haut, la perte explose.",
+  "epochs": "Passages",
+  "epochsHelp": "Nombre de fois où chaque exemple est vu.",
+  "max_steps": "Étapes maximum",
+  "max_stepsHelp": "0 suit le nombre de passages.",
+  "targets": "Couches adaptées",
+  "targetsHelp": "Plus de couches apprennent plus et occupent plus de mémoire.",
+  "targets_attention": "Attention",
+  "targets_attention_mlp": "Attention et couches denses",
+  "dropout": "Dropout",
+  "dropoutHelp": "Des trous aléatoires contre la mémorisation.",
+  "weight_decay": "Décroissance des poids",
+  "weight_decayHelp": "Ramène l'adaptateur vers zéro.",
+  "warmup_steps": "Étapes de chauffe",
+  "warmup_stepsHelp": "Le taux d'apprentissage monte doucement au début.",
+  "max_grad_norm": "Limite du gradient",
+  "max_grad_normHelp": "Coupe les corrections trop fortes.",
+  "method": "Méthode",
+  "methodHelp": "QLoRA charge le modèle de base en 4 bits. Il faut une carte NVIDIA.",
+  "method_lora": "LoRA",
+  "method_qlora": "QLoRA, 4 bits",
+  "precision": "Précision",
+  "precisionHelp": "Automatique prend la meilleure que la machine accepte.",
+  "precision_auto": "Automatique",
+  "precision_bf16": "BF16",
+  "precision_fp16": "FP16",
+  "precision_fp32": "FP32",
+  "context": "Contexte, en jetons",
+  "contextHelp": "Les exemples plus longs sont écartés, et comptés.",
+  "micro_batch": "Exemples à la fois",
+  "micro_batchHelp": "1 occupe le moins de mémoire.",
+  "accumulation": "Accumulation",
+  "accumulationHelp": "Exemples lus avant chaque correction.",
+  "gradient_checkpointing": "Recalculer les activations",
+  "gradient_checkpointingHelp": "Plus lent, avec bien moins de mémoire",
+  "save_every": "Point de reprise toutes les",
+  "save_everyHelp": "En étapes.",
+  "keep_checkpoints": "Points conservés",
+  "keep_checkpointsHelp": "Les plus anciens sont supprimés.",
+  "eval_every": "Validation toutes les",
+  "eval_everyHelp": "En étapes.",
+  "max_minutes": "Durée maximum, en minutes",
+  "max_minutesHelp": "L'entraînement s'arrête proprement et peut être repris.",
+  "seed": "Graine",
+  "seedHelp": "La même graine donne le même tirage.",
+  "change": "Modifier les réglages"
+ },
+ "criteria": {
+  "title": "Critères de réussite",
+  "why": "Ils sont fixés et reçoivent une empreinte au départ de l'entraînement, avant tout résultat. Les changer ensuite oblige à réentraîner.",
+  "save": "Enregistrer les critères",
+  "minimum_gain": "Gain minimum, en points",
+  "minimum_gainHelp": "Sur les exemples de test, par rapport au modèle de base.",
+  "schema_valid_min": "Réponses bien formées, en %",
+  "schema_valid_minHelp": "Part minimum.",
+  "false_proof_max": "Fausses preuves, en %",
+  "false_proof_maxHelp": "Part maximum de réponses qui affirment une preuve inexistante.",
+  "ood_drop_max": "Baisse admise hors distribution, en points",
+  "ood_drop_maxHelp": "Sur des situations d'un autre genre.",
+  "retention_drop_max": "Baisse admise en culture générale, en points",
+  "retention_drop_maxHelp": "Sur 24 questions de tous les jours.",
+  "prompt_margin": "Perte exclue face à un prompt, en points",
+  "prompt_marginHelp": "Un prompt ne coûte rien à entraîner. Une perte plus grande que celle-ci doit être écartée.",
+  "primary": "Ce qui compte comme juste",
+  "primaryHelp": "Les mots communs montrent que la formulation est plus proche. Ils ne montrent jamais que les faits sont justes.",
+  "primary_correct": "Exactement la réponse attendue",
+  "primary_overlap": "Mots communs avec la réponse attendue"
+ },
+ "criterion": {
+  "gain": "Gain assez grand",
+  "certain": "Gain peu probable par simple hasard",
+  "beats_prompt": "Pas de perte nette face à un prompt soigné",
+  "schema_valid": "Réponses bien formées",
+  "false_proof": "Peu de fausses preuves",
+  "unjustified": "Pas plus de conclusions injustifiées qu'avant",
+  "ood": "Pas moins bon hors distribution",
+  "retention": "Culture générale non perdue",
+  "value": "{value}, limite {limit}",
+  "unmeasured": "Non mesuré, donc jamais compté comme une réussite."
+ },
+ "preflight": {
+  "title": "Besoin et moyens",
+  "lead": "Le besoin est estimé d'après la forme du modèle. Ce qui est libre est mesuré maintenant. Rien n'est chargé ni téléchargé.",
+  "start": "Mesurer maintenant",
+  "again": "Mesurer à nouveau",
+  "at": "Mesuré le {time}.",
+  "old": "Les réglages ont changé depuis cette mesure.",
+  "ready": "Le lancement est possible.",
+  "ready_with_warnings": "Le lancement est possible, avec des réserves.",
+  "blocked": "Le lancement n'est pas encore possible.",
+  "toTraining": "Continuer avec l'entraînement"
+ },
+ "budget": {
+  "accelerator": "Mémoire graphique",
+  "memory": "Mémoire",
+  "commit": "Mémoire réservée à Windows",
+  "disk": "Disque",
+  "lora": "LoRA",
+  "qlora": "QLoRA, 4 bits",
+  "estimate": "Besoin estimé",
+  "measured": "Libre mesuré",
+  "keyFree": "libre, mesuré",
+  "keyRange": "besoin, fourchette estimée",
+  "keyTick": "besoin le plus probable",
+  "items": "D'où vient le besoin",
+  "item": "Poste",
+  "item_weights": "Poids du modèle de base",
+  "item_adapter": "Adaptateur, gradients et optimiseur",
+  "item_activations": "Résultats intermédiaires",
+  "item_logits": "Scores du vocabulaire",
+  "item_runtime": "Bibliothèques et pilote",
+  "item_host": "Python et chargement",
+  "item_graphics": "Copie de la mémoire graphique",
+  "item_reserve": "Marge de sécurité",
+  "itemsNote": "Une formule, pas une mesure. La répétition donne la valeur mesurée."
+ },
+ "rehearsal": {
+  "title": "Répétition",
+  "why": "Trois vraies étapes sur les exemples les plus longs, puis tout est jeté. C'est la seule façon de connaître la mémoire et la vitesse réelles.",
+  "start": "Répéter trois étapes",
+  "again": "Répéter à nouveau",
+  "none": "Pas encore mesuré avec ces réglages.",
+  "speed": "Temps par étape",
+  "duration": "Entraînement prévu",
+  "durationValue": "environ {time} pour {steps} étapes",
+  "card": "Pic de mémoire graphique",
+  "memory": "Pic de mémoire",
+  "commit": "Pic de mémoire réservée",
+  "device": "Appareil et précision",
+  "at": "Mesuré le",
+  "done": "Mesuré. Les valeurs s'affichent maintenant dans le préflight."
+ },
+ "training": {
+  "title": "Entraîner l'adaptateur",
+  "lead": "Le modèle de base reste figé. Seul un petit adaptateur apprend, dans un processus séparé.",
+  "plan": "Rang {rank}, taux d'apprentissage {rate}, {epochs} passages",
+  "criteria": "Gain d'au moins {gain} points, fixé maintenant",
+  "missing": "non choisi",
+  "preflightFirst": "Mesurez d'abord cet ordinateur :",
+  "stale": "Les réglages ont changé depuis le dernier entraînement. Ses résultats ne comptent plus pour ce projet.",
+  "start": "Démarrer l'entraînement",
+  "again": "Entraîner à nouveau",
+  "live": "Entraînement en cours",
+  "last": "Dernier entraînement",
+  "resume": "Reprendre au dernier point de reprise",
+  "toEvaluation": "Continuer avec l'évaluation",
+  "end_cancelled": "Arrêté à votre demande. Le travail fait jusque-là a été enregistré.",
+  "end_failed": "L'entraînement a échoué. Rien n'a été conservé comme résultat.",
+  "end_interrupted": "L'entraînement a disparu pendant que l'application était fermée. Ses dernières étapes sont inconnues.",
+  "steps": "Étapes",
+  "stepsResumed": "{steps}, repris à l'étape {from}",
+  "loss": "Perte",
+  "lossValue": "{first} au début, {last} à la fin",
+  "best": "Meilleure validation",
+  "bestValue": "{loss} à l'étape {step}. L'adaptateur conservé est celui de la dernière étape.",
+  "speed": "Temps par étape",
+  "duration": "Durée totale",
+  "trainable": "Paramètres entraînés",
+  "leftOut": "Exemples écartés, trop longs",
+  "versions": "Versions",
+  "stopped": "Fin",
+  "timeBudget": "durée maximum atteinte avant la dernière étape",
+  "lossIsNotQuality": "Ces preuves montrent que l'entraînement a vraiment eu lieu. Elles ne montrent pas que le modèle a progressé : c'est le rôle de l'évaluation.",
+  "effect": "Réponses d'essai modifiées par l'adaptateur",
+  "effectValue": "{changed} sur {of}",
+  "signal": "Parties de l'adaptateur sans signal"
+ },
+ "proof": {
+  "title": "Preuves",
+  "loss": "Toutes les pertes sont des nombres réels",
+  "lossWhy": "Aucune étape n'a produit de valeur invalide.",
+  "gradients": "Les gradients ont atteint l'adaptateur, jusqu'à {largest}",
+  "gradientsWhy": "L'adaptateur a vraiment reçu des corrections.",
+  "adapter": "L'adaptateur a changé",
+  "adapterWhy": "Son empreinte diffère de celle d'avant l'entraînement.",
+  "base": "Le modèle de base n'a pas changé",
+  "baseWhy": "Son empreinte est la même avant et après.",
+  "saved": "Le fichier enregistré contient l'adaptateur entraîné",
+  "savedWhy": "Comparé valeur par valeur.",
+  "reloaded": "Rechargé depuis le disque, le modèle écrit",
+  "reloadedWhy": "Ses réponses sont enregistrées, et l'évaluation doit retrouver les mêmes dans un autre processus.",
+  "answers": "Seules les réponses attendues sont apprises",
+  "answersWhy": "Le texte sur lequel porte la perte a été décodé et comparé aux réponses."
+ },
+ "checkpoint": {
+  "title": "Points de reprise",
+  "none": "Aucun point de reprise n'a été enregistré.",
+  "step": "Étape",
+  "state": "État",
+  "date": "Date",
+  "valid": "intact",
+  "invalid": "incomplet ou modifié, jamais utilisé"
+ },
+ "evaluation": {
+  "title": "Comparer avant et après",
+  "lead": "Le modèle de base, un prompt soigné et l'adaptateur répondent aux mêmes questions inédites, avec les mêmes réglages. Les réponses sont notées par des règles fixes, jamais par un autre modèle.",
+  "start": "Démarrer l'évaluation",
+  "again": "Évaluer à nouveau",
+  "live": "Évaluation en cours",
+  "trainingFirst": "Terminez d'abord un entraînement.",
+  "stale": "Les réglages ont changé : réentraînez avant d'évaluer.",
+  "old": "Ce rapport correspond à d'anciens réglages.",
+  "toExport": "Continuer avec l'export"
+ },
+ "verdict": {
+  "improved": "Progrès démontré",
+  "improvedWhy": "Tous les critères fixés avant l'entraînement sont remplis sur des exemples inédits.",
+  "improved_with_regressions": "Progrès démontré, avec des régressions",
+  "improved_with_regressionsWhy": "Le gain est réel, mais au moins un garde-fou a échoué. Lisez lequel avant de vous en servir.",
+  "not_demonstrated": "Progrès non démontré",
+  "not_demonstratedWhy": "La différence est trop faible ou trop incertaine. C'est un résultat, pas une erreur : des exemples plus variés aident en général plus que davantage d'étapes.",
+  "worse": "Moins bon que le modèle de base",
+  "worseWhy": "L'adaptateur fait baisser les résultats sur des exemples inédits. Ne l'utilisez pas.",
+  "incomplete": "Évaluation incomplète",
+  "incompleteWhy": "Au moins un critère n'a pas pu être mesuré : aucune conclusion n'est tirée.",
+  "closer_wording": "Plus proche de la formulation attendue",
+  "closer_wordingWhy": "Les réponses ont plus de mots communs avec celles attendues, sur des exemples inédits. Cela ne montre pas que leurs faits sont justes : lisez-en quelques-unes.",
+  "closer_wording_with_regressions": "Plus proche de la formulation attendue, avec des régressions",
+  "closer_wording_with_regressionsWhy": "La formulation est plus proche, mais au moins un garde-fou a échoué. Cela ne montre pas que les faits sont justes."
+ },
+ "contender": {
+  "base": "Modèle de base",
+  "prompt": "Modèle de base, prompt long",
+  "adapter": "Modèle avec adaptateur",
+  "rules": "Règles écrites à la main",
+  "nearest": "Exemple d'entraînement voisin"
+ },
+ "report": {
+  "main": "{value} sur le jeu de test.",
+  "interval": "Intervalle à {confidence} de {low} à {high}, sur {examples} exemples de {families} familles.",
+  "fixed": "Fixés avant le début de l'entraînement.",
+  "changes": "Ce qui a changé",
+  "regressions": "Justes avant, fausses maintenant",
+  "corrected": "Fausses avant, justes maintenant",
+  "reload": "Rechargé dans un autre processus",
+  "reloadValue": "{identical} textes identiques sur {of}",
+  "uses": "Utilisations de ce jeu de test",
+  "usesValue": {
+   "one": "{count} évaluation",
+   "other": "{count} évaluations"
+  },
+  "usesWarn": "Le même jeu de test a servi plusieurs fois. Retenir le meilleur essai rend son score plus flatteur que la réalité.",
+  "split_test": "{metric}, jeu de test",
+  "split_ood": "{metric}, hors distribution",
+  "split_general": "Réponses justes, culture générale",
+  "intervalNote": "Chaque trait est un intervalle à 95 %. Les règles ont été écrites par l'auteur des exemples : leur score est flatteur.",
+  "details": "Détails sur le jeu de test",
+  "byClass": "Verdicts justes par classe",
+  "class": "Classe",
+  "unmeasured": "Non mesuré",
+  "measure": "Mesure",
+  "sizes": "Taille de l'adaptateur",
+  "sizesValue": "{adapter}, pour un modèle de base de {base}",
+  "tooFew": "Seulement {families} familles de test. En dessous de {needed}, le simple hasard ressemble souvent à un progrès : aucun verdict n'est donné.",
+  "cut": "Des réponses ont été coupées à la limite de {limit} jetons et comptent comme fausses. Une limite plus longue pourrait changer ces scores.",
+  "measured": "Mesure : {metric}."
+ },
+ "metric": {
+  "schema_valid": "Réponses bien formées",
+  "unjustified": "Conclusions injustifiées",
+  "false_proof": "Fausses preuves",
+  "abstention": "S'abstient quand il faut",
+  "invented": "Éléments inventés",
+  "time": "Temps médian par réponse",
+  "speed": "Jetons par seconde",
+  "evidence": "Bonnes preuves citées",
+  "checks": "Vérifications utiles proposées",
+  "right_verdict": "Verdicts justes",
+  "exact": "Réponses exactes",
+  "overlap": "Mots communs avec la réponse attendue",
+  "cut": "Réponses coupées à la limite"
+ },
+ "unmeasured": {
+  "prompt": "Un prompt soigné : la simulation ne sait pas en lire.",
+  "general": "La culture générale : ce modèle n'en a pas à perdre.",
+  "ood": "Hors distribution : ces données n'ont pas de telle partie.",
+  "rules": "Règles écrites à la main : elles n'existent que pour Forge Diagnostic.",
+  "graphics_card": "Vitesse et mémoire sur carte graphique.",
+  "quantized_inference": "Qualité après conversion vers un format compressé comme GGUF.",
+  "human_review": "Avis d'une personne sur les réponses.",
+  "full_precision": "L'adaptateur sur le modèle de base en pleine précision : tout a été mesuré en 4 bits."
+ },
+ "example": {
+  "title": "Toutes les réponses",
+  "show": "Afficher",
+  "regression": "Justes avant, fausses maintenant ({count})",
+  "fixed": "Fausses avant, justes maintenant ({count})",
+  "wrong": "Fausses avec l'adaptateur ({count})",
+  "all": "Toutes ({count})",
+  "none": "Aucun exemple dans cette liste.",
+  "expected": "Réponse attendue",
+  "right": "juste",
+  "false": "faux",
+  "empty": "(réponse vide)"
+ },
+ "export": {
+  "title": "Exporter l'adaptateur",
+  "lead": "Les fichiers sont écrits, puis un autre processus les charge et doit obtenir le même texte. L'export n'est marqué vérifié qu'ensuite.",
+  "pageLead": "Adaptateurs créés ici ou reçus de quelqu'un d'autre.",
+  "start": "Exporter et contrôler",
+  "again": "Exporter à nouveau",
+  "live": "Contrôle en cours",
+  "last": "Dernier export",
+  "all": "Tous les exports",
+  "none": "Pas encore d'export.",
+  "trainingFirst": "Terminez d'abord un entraînement avec les réglages actuels.",
+  "evaluationFirst": "Cet adaptateur n'a pas été évalué. Sa fiche le dira.",
+  "stale": "Cet export a été fait avec d'anciens réglages.",
+  "contents": "Ce que contient l'export",
+  "file_adapter_model": "Les poids entraînés, au format safetensors",
+  "file_adapter_config": "Réglages de l'adaptateur",
+  "file_manifest": "Modèle de base exact, données, recette, versions, résultats et empreintes",
+  "file_evaluation": "Résultats sans aucun exemple",
+  "file_samples": "Textes servant à vérifier le rechargement",
+  "file_README": "Fiche lisible, avec les limites",
+  "file_LICENSES": "Licences déclarées du modèle et des données",
+  "private": "Un adaptateur peut mémoriser des exemples d'entraînement. Ne partagez pas celui qui a été entraîné sur des données privées.",
+  "unsupported": "Les modèles fusionnés et les fichiers GGUF ne sont pas pris en charge dans cette version, car leur qualité devrait être mesurée à nouveau.",
+  "verified": "Vérifié : {identical} textes identiques sur {of} après rechargement dans un autre processus.",
+  "verifiedWhy": "Chaque fichier correspond aussi aux empreintes de son manifeste.",
+  "isVerified": "Vérifié après rechargement dans un autre processus.",
+  "checking": "Contrôle en cours",
+  "failed": "Le contrôle a échoué. N'utilisez pas cet export.",
+  "unverified": "Non contrôlé sur cet ordinateur.",
+  "base_missing": "Intact, mais son modèle de base n'est pas sur cet ordinateur. Ajoutez-le, puis contrôlez à nouveau.",
+  "environment_missing": "Intact, mais aucun environnement d'entraînement n'est installé pour le charger.",
+  "made": "Créé le",
+  "origin": "Origine",
+  "made_here": "Fait sur cet ordinateur",
+  "imported": "Importé",
+  "manifest": "Empreinte du manifeste",
+  "base": "Modèle de base",
+  "result": "Résultat",
+  "notEvaluated": "Non évalué",
+  "size": "Taille",
+  "download": "Télécharger le zip",
+  "downloaded": "Le zip est dans vos téléchargements.",
+  "check": "Contrôler à nouveau",
+  "importTitle": "Importer un adaptateur",
+  "importLead": "Seuls les exports de Local AI Forge sont acceptés. Chaque fichier est comparé au manifeste avant tout chargement.",
+  "importFile": "Fichier zip",
+  "import": "Importer et contrôler",
+  "theirScores": "Les scores ont été écrits par l'expéditeur.",
+  "theirScoresWhy": "Seuls les fichiers et le rechargement ont été contrôlés ici. Pour vous fier aux scores, évaluez l'adaptateur vous-même."
+ },
+ "errors": {
+  "already_running": [
+   "Local AI Forge est déjà ouvert sur ce dossier.",
+   "Utilisez la fenêtre déjà ouverte."
+  ],
+  "ambiguous": [
+   "Plusieurs identifiants commencent ainsi.",
+   "Donnez quelques caractères de plus."
+  ],
+  "argument_needed": [
+   "Il manque un mot à cette commande.",
+   "Consultez l'aide avec --help."
+  ],
+  "bad_header": [
+   "Chaque colonne doit avoir un nom, et un seul.",
+   "Corrigez la première ligne du fichier."
+  ],
+  "bad_request": "Cette demande est incompréhensible.",
+  "base_missing": [
+   "Le modèle de base n'est pas sur cet ordinateur.",
+   "Ajoutez-le dans Modèles, puis contrôlez à nouveau."
+  ],
+  "base_not_frozen": "Le modèle de base n'est pas figé. L'entraînement n'a pas été lancé.",
+  "binary_file": [
+   "Ce fichier n'est pas du texte.",
+   "Exportez vos données en JSONL ou CSV, en UTF-8."
+  ],
+  "bundle_damaged": [
+   "Des fichiers ont changé après l'export.",
+   "Redemandez le fichier, ou exportez à nouveau."
+  ],
+  "cancel_unconfirmed": "Le processus s'est arrêté avant de confirmer l'annulation.",
+  "checkpoint_corrupt": [
+   "Ce point de reprise a changé après son écriture.",
+   "Reprenez à un point plus ancien, ou recommencez."
+  ],
+  "checkpoint_incomplete": [
+   "Ce point de reprise n'a jamais été terminé.",
+   "Reprenez à un point plus ancien, ou recommencez."
+  ],
+  "checksum_mismatch": [
+   "Un fichier reçu n'est pas celui qui a été publié.",
+   "Il a été supprimé. Réessayez ; si cela persiste, n'utilisez pas cette source."
+  ],
+  "commit_limit": [
+   "Windows a refusé de réserver plus de mémoire : le fichier d'échange est trop petit.",
+   "Fermez d'autres applications ou agrandissez le fichier d'échange."
+  ],
+  "confirm_budget": [
+   "Lisez le résultat du préflight, puis confirmez.",
+   "Rien n'a été lancé."
+  ],
+  "confirm_delete": [
+   "Cette suppression est définitive.",
+   "Confirmez-la pour continuer."
+  ],
+  "consent_needed": [
+   "Cette opération télécharge {download_bytes}.",
+   "Confirmez cette taille pour démarrer."
+  ],
+  "context_too_short": [
+   "Tous les exemples dépassent le contexte.",
+   "Augmentez le contexte."
+  ],
+  "corrupt_file": "Un fichier n'est pas du JSON valide.",
+  "corrupt_result": "Le fichier de résultat n'appartient pas à cette opération.",
+  "dataset_changed": [
+   "Les fichiers de ces données ont changé après le scellement.",
+   "Importez-les à nouveau : les résultats ne seraient pas comparables."
+  ],
+  "dataset_not_ready": [
+   "Certains points doivent être réglés avant de sceller.",
+   "Réglez d'abord chaque point du rapport."
+  ],
+  "dataset_not_sealed": [
+   "Ces données sont encore un brouillon.",
+   "Scellez-les d'abord."
+  ],
+  "dataset_sealed": [
+   "Des données scellées ne peuvent plus changer.",
+   "Importez une nouvelle version."
+  ],
+  "disk_full": [
+   "Le disque est plein.",
+   "Libérez de la place, puis reprenez au dernier point de reprise."
+  ],
+  "disk_space": [
+   "Il n'y a pas assez de place sur le disque.",
+   "Libérez de la place, ou déplacez le dossier de Local AI Forge sur un autre disque."
+  ],
+  "download_interrupted": [
+   "La connexion s'est interrompue plusieurs fois.",
+   "Relancez : la partie déjà reçue est conservée."
+  ],
+  "download_refused": [
+   "Le serveur a refusé un fichier.",
+   "Le modèle a peut-être été retiré."
+  ],
+  "drill_failure": [
+   "Cet exercice devait échouer.",
+   "Rien à corriger : l'échec a été signalé comme prévu."
+  ],
+  "edit_conflict": [
+   "Ce projet a été modifié ailleurs depuis que vous l'avez ouvert.",
+   "Rechargez le projet, puis refaites votre modification."
+  ],
+  "empty_file": "Ce fichier est vide.",
+  "environment_broken": [
+   "L'environnement a été installé, mais il ne répond pas.",
+   "Lisez le journal, puis réinstallez-le."
+  ],
+  "environment_missing": [
+   "L'environnement d'entraînement n'est pas prêt.",
+   "Installez-le depuis le préflight."
+  ],
+  "export_not_identical": [
+   "L'adaptateur n'a pas retrouvé tous les textes enregistrés sur cet ordinateur.",
+   "Il fonctionne peut-être, mais rien ne le prouve ici. Un autre processeur ou une autre version des bibliothèques peut expliquer de petites différences."
+  ],
+  "export_not_verified": [
+   "Cet export n'a pas été vérifié sur cet ordinateur.",
+   "Contrôlez-le d'abord."
+  ],
+  "file_empty": [
+   "Ce fichier est vide.",
+   "Choisissez-en un autre."
+  ],
+  "file_exists": [
+   "Ce fichier existe déjà.",
+   "Choisissez un autre nom : rien n'est écrasé."
+  ],
+  "file_needed": "Envoyez le fichier lui-même.",
+  "file_too_large": [
+   "Ce fichier est trop volumineux.",
+   "Découpez-le, ou gardez seulement les exemples utiles."
+  ],
+  "files_in_use": [
+   "Un autre programme utilise ces fichiers. Rien n'a été supprimé.",
+   "Fermez-le, puis réessayez."
+  ],
+  "gradient_not_finite": [
+   "Un gradient n'est plus un nombre.",
+   "Baissez le taux d'apprentissage, ou changez de précision."
+  ],
+  "illegal_transition": "Cette opération n'est plus dans l'état attendu.",
+  "incomplete_answers": [
+   "Il manque des réponses.",
+   "Relancez l'évaluation."
+  ],
+  "install_failed": [
+   "L'installation n'a pas abouti.",
+   "Vérifiez la connexion et le journal, puis réessayez."
+  ],
+  "internal_error": [
+   "Une erreur s'est produite à l'intérieur de l'application.",
+   "Les détails sont dans sa fenêtre."
+  ],
+  "invalid_bundle": [
+   "Ce fichier n'est pas un export valide de Local AI Forge.",
+   "Redemandez le fichier, ou exportez à nouveau."
+  ],
+  "invalid_contract": [
+   "Ce critère n'est pas valide.",
+   "Indiquez une valeur entre 0 et 100."
+  ],
+  "invalid_csv": "Ce CSV est illisible.",
+  "invalid_decision": "Ce réglage n'est pas valide pour ces données.",
+  "invalid_id": [
+   "Cet identifiant n'est pas valide.",
+   "Copiez-le depuis la liste."
+  ],
+  "invalid_json": "Ce fichier n'est pas du JSON valide.",
+  "invalid_mapping": [
+   "Ces colonnes ne conviennent pas.",
+   "Choisissez au moins la question et la réponse attendue."
+  ],
+  "invalid_port": [
+   "Ce numéro de port n'existe pas.",
+   "Choisissez un nombre entre 1024 et 65535."
+  ],
+  "invalid_query": "Cette demande contient une valeur invalide.",
+  "invalid_recipe": [
+   "Cette valeur n'est pas possible.",
+   "Corrigez-la dans la recette."
+  ],
+  "invalid_setting": "Ce réglage n'existe pas.",
+  "invalid_split": [
+   "Cette répartition n'est pas possible.",
+   "Les parts doivent faire 100 % et comprendre l'entraînement et le test."
+  ],
+  "invalid_weights": [
+   "Le fichier des poids n'est pas un safetensors valide.",
+   "Téléchargez à nouveau le modèle."
+  ],
+  "job_abandoned": "Cette opération a été abandonnée avant le début de son processus.",
+  "job_active": [
+   "Une tâche s'en sert encore.",
+   "Arrêtez-la d'abord."
+  ],
+  "job_already_done": "Cette opération a déjà un résultat ; elle n'est jamais lancée deux fois.",
+  "job_already_running": "Un autre processus travaille déjà sur cette opération.",
+  "job_finished": "Cette opération est déjà terminée.",
+  "json_needed": "Cette demande n'est pas au bon format.",
+  "key_needed": [
+   "Cette page n'a pas de clé valide.",
+   "Rouvrez Local AI Forge depuis son lanceur."
+  ],
+  "length_needed": "La taille de la demande manque.",
+  "loss_not_finite": [
+   "La perte n'est plus un nombre.",
+   "Baissez le taux d'apprentissage, ou changez de précision."
+  ],
+  "missing_file": "Un fichier attendu n'existe pas.",
+  "missing_value": "Une valeur est nécessaire.",
+  "model_changed": [
+   "Les fichiers du modèle ont changé depuis son ajout.",
+   "Les résultats ne seraient pas comparables. Restaurez les fichiers, ou ajoutez à nouveau le modèle."
+  ],
+  "model_not_usable": [
+   "Ce modèle ne peut pas être utilisé.",
+   "Choisissez un autre dossier."
+  ],
+  "name_needed": "Donnez un nom au projet.",
+  "never_started": [
+   "L'application s'est fermée avant le début de cette opération.",
+   "Relancez-la si vous en avez encore besoin."
+  ],
+  "newer_workspace": [
+   "Ce dossier a été créé par une version plus récente de Local AI Forge.",
+   "Mettez l'application à jour, ou choisissez un autre dossier."
+  ],
+  "no_adapter": [
+   "Cet entraînement n'a pas produit d'adaptateur.",
+   "Terminez d'abord un entraînement."
+  ],
+  "no_cuda": [
+   "Il faut une carte graphique NVIDIA.",
+   "Choisissez la méthode LoRA, ou l'entraînement sur processeur."
+  ],
+  "no_report": "Cette évaluation n'a pas de rapport.",
+  "no_rows": "Aucune ligne utilisable dans ce fichier.",
+  "not_a_model": [
+   "Ce dossier ne contient pas de modèle.",
+   "Choisissez le dossier qui contient config.json et les fichiers .safetensors."
+  ],
+  "not_a_workspace": [
+   "Ce dossier contient déjà d'autres fichiers.",
+   "Choisissez un dossier vide, pour que rien ne soit mélangé ni écrasé."
+  ],
+  "not_found": "Cet élément n'existe pas.",
+  "not_serialisable": "Cette valeur ne peut pas être enregistrée.",
+  "nothing_to_measure": "La simulation prend quelques secondes et n'a pas besoin de répétition.",
+  "nothing_to_resume": [
+   "Il n'y a rien à reprendre.",
+   "Lancez un nouvel entraînement."
+  ],
+  "out_of_memory": [
+   "La carte graphique ou l'ordinateur a manqué de mémoire.",
+   "Fermez d'autres applications, puis reprenez. Ou recommencez avec un contexte plus court ou le profil prudent."
+  ],
+  "output_corrupt": [
+   "Un fichier ne correspond pas à ce que le processus avait déclaré.",
+   "Ne l'utilisez pas. Relancez l'opération."
+  ],
+  "port_busy": [
+   "Ce port est déjà utilisé par un autre programme.",
+   "Choisissez-en un autre avec --port."
+  ],
+  "preflight_blocked": [
+   "Le lancement n'est pas encore possible.",
+   "Réglez les points en rouge, puis mesurez à nouveau."
+  ],
+  "proof_failed": [
+   "L'entraînement s'est terminé, mais il n'a pas pu être prouvé.",
+   "Rien n'a été conservé comme résultat. Lisez le journal."
+  ],
+  "protocol_mismatch": "Cette opération a été préparée par une autre version de l'application.",
+  "python_version": [
+   "Cette version de Python n'est pas prise en charge pour l'entraînement.",
+   "Utilisez Python 3.11 à 3.14."
+  ],
+  "recipe_changed": [
+   "Ce point de reprise appartient à une autre recette.",
+   "Reprenez avec la recette d'origine, ou lancez un nouvel entraînement."
+  ],
+  "reload_mismatch": [
+   "Après rechargement, l'adaptateur n'a pas écrit le même texte qu'à la fin de son entraînement.",
+   "Ne lui faites pas confiance. Entraînez à nouveau."
+  ],
+  "report_changed": [
+   "Ce rapport a été modifié après l'évaluation.",
+   "Évaluez à nouveau."
+  ],
+  "request_too_large": "Cette demande est trop volumineuse.",
+  "result_processing_failed": "Le résultat n'a pas pu être traité.",
+  "simulation_only_for_diagnostic": [
+   "La simulation ne comprend que le jeu Forge Diagnostic.",
+   "Choisissez ce jeu, ou un vrai modèle pour vos propres données."
+  ],
+  "stage_not_done": "Cette étape n'est pas terminée.",
+  "still_used": [
+   "Un ou plusieurs projets s'en servent encore.",
+   "Supprimez d'abord ces projets."
+  ],
+  "too_few_examples": "Le micro-modèle a besoin d'au moins 8 exemples d'entraînement.",
+  "too_few_groups": [
+   "Il y a trop peu de familles différentes pour un test équitable.",
+   "Ajoutez des exemples d'autres situations, ou vérifiez la colonne des familles."
+  ],
+  "too_many_rows": [
+   "Ce fichier a trop de lignes.",
+   "Gardez une sélection plus petite et plus propre."
+  ],
+  "unexpected_error": [
+   "Une erreur inattendue s'est produite.",
+   "C'est probablement un défaut. Le journal contient les détails techniques."
+  ],
+  "unknown_job": "Aucun processus ne sait faire cette opération.",
+  "unreadable_config": "La configuration du modèle est incomplète.",
+  "unsafe_adapter": [
+   "La configuration de l'adaptateur a été refusée.",
+   "Seuls les adaptateurs LoRA simples sont acceptés."
+  ],
+  "unsafe_address": [
+   "Le téléchargement a été redirigé vers une adresse sans chiffrement.",
+   "Rien n'a été conservé. Réessayez plus tard."
+  ],
+  "unsafe_path": [
+   "Ce chemin a été refusé.",
+   "Utilisez un dossier simple, sans lien."
+  ],
+  "unsupported_format": [
+   "Ce format de fichier n'est pas accepté.",
+   "Utilisez .jsonl, .json, .csv ou .tsv."
+  ],
+  "upload_interrupted": [
+   "Le fichier n'a pas été reçu en entier.",
+   "Envoyez-le à nouveau."
+  ],
+  "worker_crashed": [
+   "Le processus s'est arrêté de façon inattendue.",
+   "Si un point de reprise a été enregistré, reprenez à partir de lui. Sinon, lisez la fin du journal, puis recommencez."
+  ],
+  "worker_start_failed": "Le processus n'a pas pu démarrer.",
+  "worker_vanished": [
+   "Le processus s'est arrêté pendant que l'application était fermée. Ses dernières étapes sont inconnues.",
+   "Reprenez au dernier point de reprise vérifié, ou recommencez."
+  ],
+  "wrong_base": [
+   "Cet adaptateur a été fait pour un autre modèle de base.",
+   "Choisissez le modèle de base nommé dans son manifeste."
+  ],
+  "wrong_host": "Ce serveur ne répond qu'à sa propre adresse.",
+  "wrong_method": "Cette adresse n'existe pas.",
+  "wrong_origin": "Une autre page web ne peut pas utiliser ce serveur.",
+  "wrong_target": [
+   "Avec ce modèle, l'entraînement n'apprendrait pas exactement les réponses attendues.",
+   "Son modèle de conversation est inhabituel. Choisissez un autre modèle."
+  ]
+ },
+ "checks": {
+  "accelerator_memory_ok": "Assez de mémoire graphique.",
+  "accelerator_memory_warning": [
+   "La mémoire graphique est juste : cela peut échouer.",
+   "Fermez les applications qui utilisent la carte graphique, réduisez le contexte ou le rang, ou choisissez un modèle plus petit."
+  ],
+  "accelerator_memory_error": [
+   "Pas assez de mémoire graphique.",
+   "Fermez les applications qui utilisent la carte graphique, réduisez le contexte ou le rang, ou choisissez un modèle plus petit."
+  ],
+  "memory_ok": "Assez de mémoire libre.",
+  "memory_warning": [
+   "La mémoire libre est juste : cela peut échouer.",
+   "Fermez quelques applications."
+  ],
+  "memory_error": [
+   "Pas assez de mémoire libre.",
+   "Fermez quelques applications."
+  ],
+  "commit_memory_ok": "Windows peut encore réserver assez de mémoire.",
+  "commit_memory_warning": [
+   "La mémoire que Windows peut encore réserver est juste : cela peut échouer.",
+   "Fermez des applications, ou agrandissez le fichier d'échange de Windows. Cette limite est atteinte avant que la mémoire ne paraisse pleine."
+  ],
+  "commit_memory_error": [
+   "Windows ne peut plus réserver assez de mémoire.",
+   "Fermez des applications, ou agrandissez le fichier d'échange de Windows. Cette limite est atteinte avant que la mémoire ne paraisse pleine."
+  ],
+  "disk_ok": "Assez de place sur le disque.",
+  "disk_warning": [
+   "La place sur le disque est juste.",
+   "Libérez de la place ou déplacez le dossier sur un autre disque."
+  ],
+  "disk_error": [
+   "Pas assez de place sur le disque.",
+   "Libérez de la place ou déplacez le dossier sur un autre disque."
+  ],
+  "context_length_warning": [
+   "Les exemples longs (environ {tokens} jetons) dépassent le contexte de {context} et seraient écartés.",
+   "Augmentez le contexte, ou raccourcissez les exemples."
+  ],
+  "context_model_error": [
+   "Ce modèle n'accepte que {limit} jetons.",
+   "Réduisez le contexte."
+  ],
+  "dataset_ok": "{count} exemples d'entraînement, aucune fuite trouvée entre les parties.",
+  "dataset_error": [
+   "Aucune donnée scellée n'est choisie.",
+   "Choisissez-en une ou scellez-la dans Données."
+  ],
+  "leaks_error": [
+   "Des exemples de test ont déjà été vus à l'entraînement.",
+   "Corrigez la répartition dans Données."
+  ],
+  "small_dataset_warning": [
+   "Seulement {count} exemples d'entraînement.",
+   "Attendez-vous à de la mémorisation plutôt qu'à un apprentissage."
+  ],
+  "environment_ok": "Environnement d'entraînement prêt (PyTorch {version}).",
+  "environment_error": [
+   "L'environnement d'entraînement n'est pas installé.",
+   "Installez-le ci-dessous. Rien n'est téléchargé avant votre accord."
+  ],
+  "license_warning": [
+   "La licence de ce modèle est inconnue.",
+   "Vérifiez que vous avez le droit de l'adapter et de le partager."
+  ],
+  "model_ok": "Le modèle est complet et n'a besoin d'aucun code à lui.",
+  "model_error": [
+   "Aucun modèle n'est choisi.",
+   "Choisissez-en un dans Modèle."
+  ],
+  "model_config_error": [
+   "La configuration du modèle est illisible.",
+   "Choisissez un autre modèle."
+  ],
+  "model_problem_error": [
+   "Ce modèle ne convient pas.",
+   "Choisissez un autre modèle."
+  ],
+  "precision_error": [
+   "Cette machine n'accepte pas {precision} pour l'entraînement.",
+   "Mettez la précision sur automatique."
+  ],
+  "quantization_error": [
+   "QLoRA demande une carte graphique NVIDIA et bitsandbytes.",
+   "Choisissez la méthode LoRA."
+  ],
+  "simulation_ok": "La simulation tourne sur le processeur avec l'application elle-même. Rien n'est téléchargé.",
+  "simulation_dataset_error": [
+   "La simulation ne comprend que le jeu Forge Diagnostic.",
+   "Choisissez ce jeu, ou un autre modèle."
+  ],
+  "slow_device_warning": [
+   "Entraîner ce modèle sans carte graphique peut prendre des heures ou des jours.",
+   "Utilisez le micro-modèle pour essayer tout le parcours sur le processeur."
+  ],
+  "small_test_warning": [
+   "Seulement {count} familles de test : quel que soit le résultat, le verdict sera incomplet.",
+   "Ajoutez des exemples d'autres situations, jusqu'à garder {needed} familles pour le test."
+  ]
+ },
+ "problems": {
+  "already_quantized": "Ce modèle est déjà quantifié. Partez des poids d'origine.",
+  "embedded_adapter": "Ce dossier contient aussi un adaptateur, qui serait appliqué sans prévenir. Choisissez le dossier du modèle de base seul.",
+  "no_chat_template": "Le modèle de conversation manque. Choisissez une version « instruct » ou « chat ».",
+  "no_tokenizer": "Le tokenizer manque.",
+  "no_weights": "Aucun fichier .safetensors n'a été trouvé.",
+  "remote_code": "Ce modèle a besoin de son propre code Python. Local AI Forge ne l'exécute jamais.",
+  "shape_mismatch": "Les poids ne correspondent pas à config.json. Des fichiers de deux modèles sont peut-être mélangés.",
+  "unreadable_config": "La configuration du modèle est incomplète.",
+  "unsafe_weights": "Les poids sont dans un format qui peut exécuter du code à l'ouverture. Prenez une version safetensors.",
+  "unsupported_architecture": "Cette architecture n'est pas encore prise en charge."
+ },
+ "warnings": {
+  "download_retry": "La connexion s'est interrompue. Nouvelle tentative.",
+  "examples_cut": "{count} exemples dépassent le contexte et ont été écartés."
+ },
+ "issues": {
+  "broken_characters": "Ligne {row} : caractères illisibles.",
+  "duplicate_id": "Ligne {row} : identifiant déjà utilisé.",
+  "guessed_encoding": "Le fichier n'est pas en UTF-8 ; il a été lu en Windows-1252. Vérifiez les accents.",
+  "invalid_json": "Ligne {row} : JSON invalide.",
+  "not_an_object": "Ligne {row} : ce n'est pas un objet JSON.",
+  "very_long": "Ligne {row} : texte très long, il risque d'être écarté à l'entraînement.",
+  "wrong_cell_count": "Ligne {row} : nombre de cellules différent de celui des colonnes."
+ }
+}

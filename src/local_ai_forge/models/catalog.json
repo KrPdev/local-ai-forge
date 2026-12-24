@@ -1,0 +1,267 @@
+{
+  "checked_on": "2026-12-24",
+  "models": [
+    {
+      "slug": "smollm2-360m-instruct",
+      "repo": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+      "url": "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct/tree/a10cc1512eabd3dde888204e902eca88bddb4951",
+      "license": "apache-2.0",
+      "license_url": "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct/blob/a10cc1512eabd3dde888204e902eca88bddb4951/README.md",
+      "parameters": 361821120,
+      "download_bytes": 727059222,
+      "files": [
+        {
+          "path": "README.md",
+          "size": 7304,
+          "git_sha1": "5ed0ef7d7e4c1304d542a073ff5767990d410e2f"
+        },
+        {
+          "path": "config.json",
+          "size": 846,
+          "git_sha1": "4f2ae86545bb5c1d4fcc55644deef86be50a7dee"
+        },
+        {
+          "path": "generation_config.json",
+          "size": 132,
+          "git_sha1": "da6c4d71a43aa7e6f785bdbb28ea5025438a73fa"
+        },
+        {
+          "path": "merges.txt",
+          "size": 466391,
+          "git_sha1": "69503b13f727ba3812b6803e97442a6de05ef5eb"
+        },
+        {
+          "path": "model.safetensors",
+          "size": 723674912,
+          "sha256": "e6bffe7435d7ddc10fd3b9a9efd429dafbacb1cb17015fb5562664e7532bf86e"
+        },
+        {
+          "path": "special_tokens_map.json",
+          "size": 655,
+          "git_sha1": "44719d2e365acac0637fd25a3acf46494ca45940"
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 2104556,
+          "git_sha1": "f922b1797f0c88e71addc8393787831f2477a4bd"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 3764,
+          "git_sha1": "8c7b22013909450429303ed10be4398bd63f5457"
+        },
+        {
+          "path": "vocab.json",
+          "size": 800662,
+          "git_sha1": "0ad5ecc2035b7031b88afb544ee95e2d49baa484"
+        }
+      ],
+      "config": {
+        "architectures": [
+          "LlamaForCausalLM"
+        ],
+        "attention_bias": false,
+        "attention_dropout": 0.0,
+        "bos_token_id": 1,
+        "eos_token_id": 2,
+        "hidden_act": "silu",
+        "hidden_size": 960,
+        "initializer_range": 0.02,
+        "intermediate_size": 2560,
+        "is_llama_config": true,
+        "max_position_embeddings": 8192,
+        "mlp_bias": false,
+        "model_type": "llama",
+        "num_attention_heads": 15,
+        "num_hidden_layers": 32,
+        "num_key_value_heads": 5,
+        "pad_token_id": 2,
+        "pretraining_tp": 1,
+        "rms_norm_eps": 1e-05,
+        "rope_interleaved": false,
+        "rope_scaling": null,
+        "rope_theta": 100000,
+        "tie_word_embeddings": true,
+        "torch_dtype": "bfloat16",
+        "transformers_version": "4.42.3",
+        "transformers.js_config": {
+          "kv_cache_dtype": {
+            "q4f16": "float16",
+            "fp16": "float16"
+          }
+        },
+        "use_cache": true,
+        "vocab_size": 49152
+      }
+    },
+    {
+      "slug": "qwen2.5-0.5b-instruct",
+      "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775",
+      "license": "apache-2.0",
+      "license_url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/7ae557604adf67be50417f59c2c2f167def9a775/LICENSE",
+      "parameters": 494032768,
+      "download_bytes": 999602607,
+      "files": [
+        {
+          "path": "LICENSE",
+          "size": 11343,
+          "git_sha1": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab"
+        },
+        {
+          "path": "README.md",
+          "size": 4917,
+          "git_sha1": "4b8373851d093eb9f3017443f27781c6971eff24"
+        },
+        {
+          "path": "config.json",
+          "size": 659,
+          "git_sha1": "0dbb161213629a23f0fc00ef286e6b1e366d180f"
+        },
+        {
+          "path": "generation_config.json",
+          "size": 242,
+          "git_sha1": "dfc11073787daf1b0f9c0f1499487ab5f4c93738"
+        },
+        {
+          "path": "merges.txt",
+          "size": 1671839,
+          "git_sha1": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+        },
+        {
+          "path": "model.safetensors",
+          "size": 988097824,
+          "sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 7031645,
+          "git_sha1": "443909a61d429dff23010e5bddd28ff530edda00"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 7305,
+          "git_sha1": "07bfe0640cb5a0037f9322287fbfc682806cf672"
+        },
+        {
+          "path": "vocab.json",
+          "size": 2776833,
+          "git_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569"
+        }
+      ],
+      "config": {
+        "architectures": [
+          "Qwen2ForCausalLM"
+        ],
+        "attention_dropout": 0.0,
+        "bos_token_id": 151643,
+        "eos_token_id": 151645,
+        "hidden_act": "silu",
+        "hidden_size": 896,
+        "initializer_range": 0.02,
+        "intermediate_size": 4864,
+        "max_position_embeddings": 32768,
+        "max_window_layers": 21,
+        "model_type": "qwen2",
+        "num_attention_heads": 14,
+        "num_hidden_layers": 24,
+        "num_key_value_heads": 2,
+        "rms_norm_eps": 1e-06,
+        "rope_theta": 1000000.0,
+        "sliding_window": 32768,
+        "tie_word_embeddings": true,
+        "torch_dtype": "bfloat16",
+        "transformers_version": "4.43.1",
+        "use_cache": true,
+        "use_sliding_window": false,
+        "vocab_size": 151936
+      }
+    },
+    {
+      "slug": "qwen2.5-1.5b-instruct",
+      "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/tree/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "license": "apache-2.0",
+      "license_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/LICENSE",
+      "parameters": 1543714304,
+      "download_bytes": 3098971928,
+      "files": [
+        {
+          "path": "LICENSE",
+          "size": 11343,
+          "git_sha1": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab"
+        },
+        {
+          "path": "README.md",
+          "size": 4917,
+          "git_sha1": "b3327a17e2ffa52e0fd941a2810b18a9fd0e7d94"
+        },
+        {
+          "path": "config.json",
+          "size": 660,
+          "git_sha1": "f81ead14ab072d65a07817f83a3ee0e5a1890d10"
+        },
+        {
+          "path": "generation_config.json",
+          "size": 242,
+          "git_sha1": "dfc11073787daf1b0f9c0f1499487ab5f4c93738"
+        },
+        {
+          "path": "merges.txt",
+          "size": 1671839,
+          "git_sha1": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+        },
+        {
+          "path": "model.safetensors",
+          "size": 3087467144,
+          "sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 7031645,
+          "git_sha1": "443909a61d429dff23010e5bddd28ff530edda00"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 7305,
+          "git_sha1": "07bfe0640cb5a0037f9322287fbfc682806cf672"
+        },
+        {
+          "path": "vocab.json",
+          "size": 2776833,
+          "git_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569"
+        }
+      ],
+      "config": {
+        "architectures": [
+          "Qwen2ForCausalLM"
+        ],
+        "attention_dropout": 0.0,
+        "bos_token_id": 151643,
+        "eos_token_id": 151645,
+        "hidden_act": "silu",
+        "hidden_size": 1536,
+        "initializer_range": 0.02,
+        "intermediate_size": 8960,
+        "max_position_embeddings": 32768,
+        "max_window_layers": 21,
+        "model_type": "qwen2",
+        "num_attention_heads": 12,
+        "num_hidden_layers": 28,
+        "num_key_value_heads": 2,
+        "rms_norm_eps": 1e-06,
+        "rope_theta": 1000000.0,
+        "sliding_window": 32768,
+        "tie_word_embeddings": true,
+        "torch_dtype": "bfloat16",
+        "transformers_version": "4.43.1",
+        "use_cache": true,
+        "use_sliding_window": false,
+        "vocab_size": 151936
+      }
+    }
+  ]
+}

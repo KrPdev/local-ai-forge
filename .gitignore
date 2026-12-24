@@ -1,0 +1,34 @@
+# Private or per-machine data: never committed
+.env
+.env.*
+*.local.json
+*.local.jsonl
+*.db
+*.db-*
+*.sqlite3
+/forge-home/
+/private/
+
+# Model weights and training artifacts
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
