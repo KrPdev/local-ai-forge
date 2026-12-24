@@ -93,6 +93,20 @@ the prompt is fragile.
 Graphics memory: 1.71 GB estimated, 1.45 GB measured. Training 356 s, evaluation 1,879 s, export verified 3 of 3. For a model this small on this card, QLoRA saves 0.5 GB that was not
 needed, is slower, and gives a lower score. One run of each does not prove that this is always so.
 
+### A second seed
+
+Same recipe and criteria, seed 1, chosen before any result. Third use of the test set.
+
+| Contender | Test | Out of distribution | General questions |
+|---|---|---|---|
+| Base model | 5 of 72 | 1 of 44 | 22 of 24 |
+| Base model + long prompt | 12 of 72 | 7 of 44 | not measured |
+| Base model + adapter | 30 of 72 | 9 of 44 | 23 of 24 |
+
+Difference 34.7 points, 95% interval 19.4 to 48.6. Verdict: `improved`. Failed criteria: none. False proofs: 2 of 72. Uses of the test set: 3.
+
+Two seeds are not enough to give a spread. Seed 2 is prepared and was not evaluated.
+
 ## Interface
 
 axe-core on 12 pages in two themes, and on the deletion dialog, after the last changes: no violation of WCAG 2.2 A or AA, nor of its good practices. No horizontal overflow at
@@ -125,4 +139,4 @@ macOS, and 2 failed because they did not expect the new refusal to train there. 
 
 ## Not tested
 
-A clean stop on a graphics card since the correction above, a memory shortage during a training on a card, a second seed (seed 1 is trained, its evaluation was not finished), another card or computer, models other than Qwen2, Linux with a graphics card.
+A clean stop on a graphics card since the correction above, a memory shortage during a training on a card, a third seed, another card or computer, models other than Qwen2, Linux with a graphics card.
