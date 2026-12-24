@@ -1150,6 +1150,10 @@
    "Un ou plusieurs projets s'en servent encore.",
    "Supprimez d'abord ces projets."
   ],
+  "system_not_supported": [
+   "L'entraînement n'est pas disponible sur macOS dans cette version.",
+   "La simulation fonctionne. Utilisez Windows ou Linux pour entraîner."
+  ],
   "too_few_examples": "Le micro-modèle a besoin d'au moins 8 exemples d'entraînement.",
   "too_few_groups": [
    "Il y a trop peu de familles différentes pour un test équitable.",

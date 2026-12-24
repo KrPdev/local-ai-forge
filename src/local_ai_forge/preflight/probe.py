@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -51,6 +52,25 @@ def gpus() -> list[dict[str, Any]]:
     return parse_gpu(done.stdout) if done.returncode == 0 else []
 
 
+def parse_mac(pages: str, swap: str, total: int) -> dict[str, int]:
+    """From `vm_stat` and `sysctl vm.swapusage`. Pages that macOS gives back at once count as available."""
+    size = int(re.search(r"page size of (\d+) bytes", pages)[1])  # type: ignore[index]
+    counts = {name: int(value) for name, value in re.findall(r"^Pages ([\w ]+):\s+(\d+)\.", pages, re.M)}
+    available = min(total, size * sum(counts.get(n, 0) for n in ("free", "inactive", "speculative", "purgeable")))
+    units = {"K": 2**10, "M": 2**20, "G": 2**30}
+    extra = {name: int(float(value) * units[unit]) for name, value, unit in re.findall(r"(\w+) = ([\d.]+)([KMG])", swap)}
+    return {
+        "total": total,
+        "available": available,
+        "commit_total": total + extra.get("total", 0),
+        "commit_available": available + extra.get("free", 0),
+    }
+
+
+def _told(*command: str) -> str:
+    return subprocess.run(command, capture_output=True, text=True, timeout=15, check=True, env={"PATH": "/usr/bin:/usr/sbin:/bin", "LC_ALL": "C"}).stdout
+
+
 def memory() -> dict[str, int]:
     """Physical memory, plus what the system still agrees to promise to programs."""
     if sys.platform == "win32":
@@ -64,6 +84,9 @@ def memory() -> dict[str, int]:
         status = Status(length=ctypes.sizeof(Status))
         ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status))
         return {n: int(getattr(status, n)) for n in ("total", "available", "commit_total", "commit_available")}
+    if sys.platform == "darwin":
+        total = os.sysconf("SC_PHYS_PAGES") * os.sysconf("SC_PAGE_SIZE")
+        return parse_mac(_told("vm_stat"), _told("sysctl", "vm.swapusage"), total)
     values = {}
     for line in Path("/proc/meminfo").read_text(encoding="ascii").splitlines():
         key, _, rest = line.partition(":")

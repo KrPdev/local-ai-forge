@@ -23,6 +23,10 @@ def memory() -> dict[str, int]:
         if not kernel.K32GetProcessMemoryInfo(kernel.GetCurrentProcess(), ctypes.byref(found), found.cb):
             return {}
         return {name: int(getattr(found, name)) for name in ("rss", "peak_rss", "commit", "peak_commit")}
+    if sys.platform == "darwin":
+        import resource
+
+        return {"peak_rss": int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)}
     names = {"VmRSS": "rss", "VmHWM": "peak_rss", "VmData": "commit"}
     found = {}
     for line in Path("/proc/self/status").read_text(encoding="ascii", errors="replace").splitlines():

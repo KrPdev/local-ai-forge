@@ -101,6 +101,10 @@ class Environments:
 
     def install_spec(self, name: str, accept_bytes: int | None) -> dict[str, Any]:
         """Job description for an installation. Refused unless the caller repeats the announced size."""
+        if sys.platform == "darwin":  # no locked list of packages exists for it
+            raise ForgeError(
+                "system_not_supported", "Training is not available on macOS in this version.", "The simulation works. Use Windows or Linux to train."
+            )
         info = self.describe(name)
         if accept_bytes != info["download_bytes"]:
             raise ForgeError(

@@ -164,6 +164,18 @@ def test_the_estimate_agrees_with_what_was_measured(method, graphics, process, p
         assert seen * GB <= need[part]["expected"] * 1.02 and need[part]["expected"] <= seen * GB * 1.25
 
 
+def test_memory_of_a_mac_is_read_from_its_own_tools():
+    counts = {"free": 1000, "active": 5000, "inactive": 2000, "speculative": 100, "wired down": 900, "purgeable": 50}
+    pages = "Mach Virtual Memory Statistics: (page size of 16384 bytes)\n" + "".join(f"Pages {k}:   {v}.\n" for k, v in counts.items())
+    found = probe.parse_mac(pages, "vm.swapusage: total = 2048.00M  used = 1024.00M  free = 1024.00M  (encrypted)", 16 * 2**30)
+    assert found["available"] == 3150 * 16384 and found["commit_total"] == 18 * 2**30 and found["commit_available"] == 3150 * 16384 + 2**30
+
+
+def test_memory_is_measured_on_this_system():
+    found = probe.memory()
+    assert 0 < found["available"] <= found["total"] <= found["commit_total"]
+
+
 def test_a_tight_fit_is_a_warning_not_a_promise():
     need = estimate.memory(QWEN, recipe(), "cuda")["accelerator"]
     report = judge(machine=machine(free_vram=(need["expected"] * 1.05) / GB))

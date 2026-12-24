@@ -261,3 +261,29 @@ def test_a_paging_file_that_is_too_small_is_explained():
     from local_ai_forge.worker.main import explain
 
     assert explain(OSError(None, "The paging file is too small", None, 1455)).code == "commit_limit"
+
+
+def test_two_programs_may_record_the_same_cancellation(space):
+    """Found on a real training stopped from a second terminal: the program that supervised it failed."""
+    first, second = Supervisor(space), Supervisor(space)
+    for loser in ("asker", "supervisor"):
+        job = first.submit("drill", None, {"steps": 1})
+        space.store.move_job(job["id"], "running", "worker started")
+        real = space.store.get_job
+        stale = real(job["id"])
+        if loser == "supervisor":  # it read `running`, then the request was recorded by the other program
+            second.cancel(job["id"])
+            lock = protocol.FileLock(first.folder(job["id"]) / protocol.LOCK)
+            assert lock.acquire()
+            try:
+                first._follow(stale)
+            finally:
+                lock.release()
+        else:
+            space.store.move_job(job["id"], "cancel_requested", "cancellation found on the disk")
+            space.store.get_job = lambda i, answers=iter([stale]), real=real: next(answers, None) or real(i)  # noqa: B008
+            try:
+                assert second.cancel(job["id"])["state"] == "cancel_requested"
+            finally:
+                del space.store.get_job
+        assert real(job["id"])["state"] == "cancel_requested"

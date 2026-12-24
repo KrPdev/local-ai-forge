@@ -84,8 +84,17 @@ class Supervisor:
             raise ForgeError("job_finished", f"This job is already {job['state']}.", status=409)
         fsio.write_json(self.folder(identifier) / protocol.CANCEL, {"requested_at": now(), "force": force})
         if job["state"] == state.RUNNING:
-            job = self.store.move_job(identifier, state.CANCEL_REQUESTED, "cancellation requested", expected=state.RUNNING)
+            job = self._record_cancel(identifier, "cancellation requested")
         return job
+
+    def _record_cancel(self, identifier: str, reason: str) -> dict[str, Any]:
+        """The program that asks and the one that supervises may both record it: the second one finds it done."""
+        try:
+            return self.store.move_job(identifier, state.CANCEL_REQUESTED, reason, expected=state.RUNNING)
+        except ForgeError as error:
+            if error.code != "illegal_transition":
+                raise
+            return self.store.get_job(identifier)
 
     def events(self, identifier: str, after: int = 0, limit: int = 5000) -> list[dict[str, Any]]:
         return protocol.read_events(self.folder(identifier) / protocol.EVENTS, after, limit)
@@ -169,7 +178,9 @@ class Supervisor:
         process = self._own.get(identifier)
         if job["state"] == state.RUNNING and (self.folder(identifier) / protocol.CANCEL).exists():
             # The request was written, then the application died before it told the database.
-            job = self.store.move_job(identifier, state.CANCEL_REQUESTED, "cancellation found on the disk", expected=state.RUNNING)
+            job = self._record_cancel(identifier, "cancellation found on the disk")
+            if job["state"] in state.TERMINAL:
+                return
         alive = process.poll() is None if process else self._still_there(job)
         if alive:
             if job["state"] == state.CANCEL_REQUESTED:

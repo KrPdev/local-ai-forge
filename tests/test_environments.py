@@ -1,6 +1,7 @@
 import hashlib
 import json
 import os
+import sys
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -77,6 +78,7 @@ def test_an_environment_from_another_lock_is_outdated(space):
     assert not info["ready"] and info["problem"] == "outdated"
 
 
+@pytest.mark.skipif(sys.platform == "darwin", reason="no training environment for macOS")
 def test_installation_needs_the_exact_size_that_was_shown(space):
     envs = Environments(space)
     with pytest.raises(ForgeError) as caught:
@@ -191,3 +193,10 @@ def test_the_store_placeholder_is_not_a_python(tmp_path):
     from local_ai_forge.environments import is_real_python
 
     assert not is_real_python(tmp_path / "python.exe")
+
+
+def test_macos_is_refused_before_any_download(space, monkeypatch):
+    monkeypatch.setattr("local_ai_forge.environments.sys.platform", "darwin")
+    with pytest.raises(ForgeError) as caught:
+        Environments(space).install_spec("cpu", accept_bytes=None)
+    assert caught.value.code == "system_not_supported"
