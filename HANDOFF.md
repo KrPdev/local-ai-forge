@@ -28,7 +28,7 @@ The first commit is local. There is no remote and nothing was published: the own
 
 1. The missions listed at the end of `docs/AUDIT.md`. The first one, browser tests, would have caught the worst defect of the interface.
 2. Do not train again to pass the failed safeguard and keep the best result: the test set would lose its value. Change the recipe if there is a reason, and count the attempts.
-3. Before any publication, the owner confirms: the name in `LICENSE` (KrPdev), the git identity, CC BY 4.0 for the corpus.
+3. Confirmed by the owner on 2026-12-24: KrPdev in `LICENSE` and as Git author, CC BY 4.0 for the corpus. The publication itself needs their explicit agreement.
 
 ## Decisions that shape the code
 
@@ -57,4 +57,4 @@ On this machine `python` is the empty Microsoft Store placeholder: use `py -3` o
 
 ## Last complete run
 
-Windows, Python 3.13, everything except real trainings, evening of 2026-12-24: 459 passed, 1 skipped.
+Windows, Python 3.13, everything except real trainings, evening of 2026-12-24: 460 passed, 1 skipped.

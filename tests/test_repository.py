@@ -4,6 +4,8 @@ import ast
 import re
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "src" / "local_ai_forge"
 TEXT = {".py", ".md", ".txt", ".json", ".jsonl", ".toml", ".in", ".js", ".css", ".html", ".ps1", ".cmd", ".sh", ".svg", ".yml"}
@@ -44,3 +46,14 @@ def test_no_shell_and_no_unsafe_loading():
         text = path.read_text(encoding="utf-8")
         assert "shell=True" not in text and "os.system" not in text, path.name
         assert not re.search(r"\b(pickle|marshal|shelve)\b\.|(?<!\.)\beval\(|(?<!\.)\bexec\(|trust_remote_code=True", text), path.name
+
+
+def test_the_linux_launcher_can_be_started_from_a_clone():
+    """The right to run is stored by Git, not by Windows: without it, `./start.sh` is refused after a clone."""
+    import shutil
+    import subprocess
+
+    if not (ROOT / ".git").exists() or not shutil.which("git"):
+        pytest.skip("not a Git clone")
+    listed = subprocess.run(["git", "-c", "safe.directory=*", "ls-files", "-s", "start.sh"], cwd=ROOT, capture_output=True, text=True, check=True)
+    assert listed.stdout.startswith("100755")

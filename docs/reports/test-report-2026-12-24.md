@@ -6,10 +6,10 @@ One computer: Windows 11, Ryzen 5 5500, 17 GB of memory, RTX 4060 with 8.6 GB, P
 
 | Run | Result | State of the code |
 |---|---|---|
-| Windows, Python 3.13, everything except real trainings | 459 passed, 1 skipped | current |
+| Windows, Python 3.13, everything except real trainings | 460 passed, 1 skipped | current |
 | Windows, real trainings on the processor (`tests/test_training.py`) | 11 passed in 147 s | current |
-| Ubuntu 24.04, everything except real trainings | 457 passed, 4 skipped | current |
-| Windows, Python 3.11.18 and 3.14.11, everything except real trainings | 459 passed, 1 skipped with each | current |
+| Ubuntu 24.04, everything except real trainings | 457 passed, 4 skipped | before the test of the launcher was added |
+| Windows, Python 3.11.18 and 3.14.11, everything except real trainings | 459 passed, 1 skipped with each | before the test of the launcher was added |
 | macOS, continuous integration | **not tested** | |
 
 ## Simulation, corpus 1.1.0 (toy, not a language model)
@@ -97,6 +97,16 @@ needed, is slower, and gives a lower score. One run of each does not prove that 
 
 axe-core on 12 pages in two themes, and on the deletion dialog, after the last changes: no violation of WCAG 2.2 A or AA, nor of its good practices. No horizontal overflow at
 375 pixels. Keyboard navigation checked by hand on the rail of stages. In a browser: import of a file of 605 KB, choice of a model, deletion of a dataset and of a project.
+
+## From a clone
+
+A new clone, started with `start.cmd` on Windows and `./start.sh` on Ubuntu: demonstration complete, same adapter as above. This check found that `start.sh` had lost the right to run
+in Git: corrected, with a test.
+
+## A graphics card that is really full
+
+Another program held the card (0.45 GB free) and Windows could promise 1.85 GB only. The preflight blocked both, named the two reasons, and `train` started nothing. A shortage
+*during* a training on the card was not provoked.
 
 ## Not tested
 
