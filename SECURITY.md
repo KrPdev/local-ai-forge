@@ -49,4 +49,5 @@ and reading requests can be repeated. Downloads from the hub continue where they
 
 ## Reporting a problem
 
-Until a public repository exists, report to the maintainer directly. Please do not open a public issue for a vulnerability.
+Use [private vulnerability reporting](https://github.com/KrPdev/local-ai-forge/security/advisories/new) on GitHub. Please do not open a public issue for a
+vulnerability.

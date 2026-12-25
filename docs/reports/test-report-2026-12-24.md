@@ -10,7 +10,7 @@ One computer: Windows 11, Ryzen 5 5500, 17 GB of memory, RTX 4060 with 8.6 GB, P
 | Windows, real trainings on the processor (`tests/test_training.py`) | 11 passed in 147 s | current |
 | Ubuntu 24.04, everything except real trainings | 457 passed, 4 skipped | before the test of the launcher was added |
 | Windows, Python 3.11.18 and 3.14.11, everything except real trainings | 459 passed, 1 skipped with each | before the test of the launcher was added |
-| macOS, continuous integration | **not tested** | |
+| GitHub machines: Windows and Ubuntu with Python 3.11 and 3.14, macOS with 3.11 | passed | current |
 
 ## Simulation, corpus 1.1.0 (toy, not a language model)
 
@@ -135,7 +135,8 @@ step 11, before it (0.2632 and 0.2645): on this card, the same seed does not giv
 
 First run on GitHub, 2026-12-24: Windows and Ubuntu passed with Python 3.11 and 3.14. macOS failed, because the free memory was read from a file that only Linux has: the application
 could not even start its simulation there. Corrected. Second run: 459 passed on
-macOS, and 2 failed because they did not expect the new refusal to train there. The tests were corrected; the next run has to confirm it.
+macOS, and 2 failed because they did not expect the new refusal to train there. The tests were corrected, and the
+following run passed with Python 3.11.
 
 ## Not tested
 

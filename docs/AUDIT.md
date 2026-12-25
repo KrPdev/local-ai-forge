@@ -42,7 +42,7 @@ project has used it yet.
 | Forge Diagnostic: 100 to 300 cases, families separated, frozen splits, out-of-distribution test | PASS | 284 cases, 102 families. One author: see the limits in `DATASET.md`. |
 | Criteria fixed before the training | PASS | Hashed with the training job |
 | MIT code, separate notices, English and French README, tutorials, screenshots | PASS | Screenshots come from the running application |
-| Continuous integration | PARTIAL | Windows and Ubuntu green with Python 3.11 and 3.14. macOS: 459 tests passed and 2 failed, because they did not expect the refusal to train there. Corrected, to be confirmed by the next run. |
+| Continuous integration | PARTIAL | Windows and Ubuntu green with Python 3.11 and 3.14. macOS green with 3.11; with 3.14, GitHub had no machine available at the first attempt. |
 | Other graphics cards, other computers | NOT TESTED | Training on macOS does not exist and is refused with a message |
 | Portable Windows package | FAIL | Not done (P1). Python must be installed. |
 | Comparison with Unsloth, Axolotl or LLaMA-Factory on speed or quality | NOT TESTED | No claim is made |

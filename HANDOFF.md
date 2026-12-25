@@ -15,7 +15,7 @@ Everything of the first priority exists and works: application, command line, lo
 Read `docs/AUDIT.md` for PASS or FAIL by criterion, and `docs/reports/test-report-2026-12-24.md` for the numbers. Four independent reviews were done and corrected:
 `docs/checkpoints/08-reviews.md` and `09-first-use.md`.
 
-The repository `KrPdev/local-ai-forge` is on GitHub and **private**. Making it public needs the explicit agreement of the owner.
+The repository `KrPdev/local-ai-forge` is on GitHub and public since 2026-12-25, with the agreement of the owner.
 
 ## Workspaces on this computer
 
@@ -28,7 +28,7 @@ The repository `KrPdev/local-ai-forge` is on GitHub and **private**. Making it p
 
 1. The missions listed at the end of `docs/AUDIT.md`. The first one, browser tests, would have caught the worst defect of the interface.
 2. Do not train again to pass the failed safeguard and keep the best result: the test set would lose its value. Change the recipe if there is a reason, and count the attempts.
-3. Confirmed by the owner on 2026-12-24: KrPdev in `LICENSE` and as Git author, CC BY 4.0 for the corpus. The publication itself needs their explicit agreement.
+3. The project "Graine 2" in `D:\LocalAIForge` (seed 2) was interrupted during its training. Train it again, evaluate it, and record the result whatever it is.
 
 ## Decisions that shape the code
 
