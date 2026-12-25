@@ -41,6 +41,7 @@ pythonpath = ["src", "tests"]
 addopts = "-q --strict-markers"
 markers = [
   "worker: needs the locked CPU training environment (laforge env create cpu)",
+  "browser: needs playwright and Google Chrome",
   "gpu: needs CUDA, a downloaded model and explicit consent; never runs by default",
 ]
 

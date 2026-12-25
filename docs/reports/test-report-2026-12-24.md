@@ -6,7 +6,7 @@ One computer: Windows 11, Ryzen 5 5500, 17 GB of memory, RTX 4060 with 8.6 GB, P
 
 | Run | Result | State of the code |
 |---|---|---|
-| Windows, Python 3.13, everything except real trainings | 464 passed, 1 skipped | current |
+| Windows, Python 3.13, everything except real trainings | 470 passed, 1 skipped, browser tests included | current |
 | Windows, real trainings on the processor (`tests/test_training.py`) | 11 passed in 147 s | current |
 | Ubuntu 24.04, everything except real trainings | 457 passed, 4 skipped | before the test of the launcher was added |
 | Windows, Python 3.11.18 and 3.14.11, everything except real trainings | 459 passed, 1 skipped with each | before the test of the launcher was added |
@@ -142,6 +142,14 @@ verified, not evaluated. Peak graphics memory 1.07 GB with LoRA and 0.55 GB with
 
 axe-core on 12 pages in two themes, and on the deletion dialog, after the last changes: no violation of WCAG 2.2 A or AA, nor of its good practices. No horizontal overflow at
 375 pixels. Keyboard navigation checked by hand on the rail of stages. In a browser: import of a file of 605 KB, choice of a model, deletion of a dataset and of a project.
+
+### Automatic tests in a browser, 2026-12-25
+
+`tests/test_browser.py` drives Google Chrome with a mouse: the seven stages of a project whose dataset and model are chosen by hand, up to the downloaded export and the deletion; a file
+with defects, settled and sealed; every page in both languages at 375 pixels, without a missing text, an overflow or a script error; a page without its key.
+
+To check the tests themselves, five defects were put back in copies of the code: erased buttons in tables, a hidden main button, a missing text, an overflow, a script error. Each one
+made at least one test fail, and the healthy copy passed.
 
 ## From a clone
 

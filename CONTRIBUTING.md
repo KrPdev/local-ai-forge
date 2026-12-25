@@ -15,6 +15,7 @@ Run the application from the source with `start.cmd` or `./start.sh`.
 
 ```
 python -m pytest -m "not worker" -n 3 --dist loadfile      everything that needs no training library, about 30 seconds
+python -m pytest tests/test_browser.py                       the interface in Google Chrome, needs: pip install playwright
 laforge env install cpu                                    once, 0.23 GB on Windows, 0.36 GB on Linux
 python -m pytest -m worker -n 2                            real trainings of a tiny network on the processor, about 2 minutes
 ruff check . && ruff format --check .

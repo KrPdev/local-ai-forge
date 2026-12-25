@@ -26,9 +26,11 @@ The repository `KrPdev/local-ai-forge` is on GitHub and public since 2026-12-25,
 
 ## To do next
 
-1. The missions listed at the end of `docs/AUDIT.md`. The first one, browser tests, would have caught the worst defect of the interface.
+1. The missions listed at the end of `docs/AUDIT.md`.
 2. Do not train again to pass the failed safeguard and keep the best result: the test set would lose its value. Change the recipe if there is a reason, and count the attempts.
 3. Three seeds are recorded in the test report. The next real progress needs new test families, not more runs on the same test set.
+
+The interface is tested in Google Chrome by `tests/test_browser.py`: `pip install playwright`, then `pytest tests/test_browser.py`. Without them, these tests are skipped.
 
 ## Decisions that shape the code
 
@@ -57,4 +59,4 @@ On this machine `python` is the empty Microsoft Store placeholder: use `py -3` o
 
 ## Last complete run
 
-Windows, Python 3.13, everything except real trainings, night of 2026-12-24: 464 passed, 1 skipped.
+Windows, Python 3.13, everything except real trainings, 2026-12-25: 470 passed, 1 skipped, browser tests included.

@@ -62,8 +62,7 @@ of rules on new situations. The interest is the measure, not this model.
 3. Contradictory evidence is almost never recognised (0, 0 and 1 of 9 with the three seeds), and false proofs stay close to the limit, on both sides of it.
 4. The evaluation is slow, because it asks one question at a time.
 5. On the graphics card, two trainings with the same seed differ slightly: the recipe alone does not give the adapter back.
-6. The interface has no automatic test in a browser. That is how invisible buttons went unnoticed.
-7. Something on the development computer disturbs local HTTP traffic. The application now works around it, the cause is not identified.
+6. Something on the development computer disturbs local HTTP traffic. The application now works around it, the cause is not identified.
 
 ## Functions that really exist
 
@@ -75,7 +74,6 @@ resume, evaluation against prompt, rules and closest example, report, export, im
 
 | Mission | Done when | Suggested to |
 |---|---|---|
-| Browser tests of the seven stages (Playwright), in the continuous integration | A hidden button makes a test fail | Codex |
 | Show several seeds together in the application | The report shows the spread between trainings, now done by hand | Codex |
 | Evaluation in batches, with proof that the texts are identical | Same texts, at least 3 times faster | Codex |
 | 60 new test families written by another author | Corpus 1.2.0, new fingerprint, rules unchanged | A person, or Gemini with a human check |
