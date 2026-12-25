@@ -24,7 +24,7 @@ names = ["torch", "transformers", "peft", "trl", "accelerate", "datasets", "toke
 out = {"versions": {n: m.version(n) for n in names}, "cuda": False, "bf16": False, "bitsandbytes": False, "card": None}
 import torch, transformers, peft, trl
 if torch.cuda.is_available():
-    out.update(cuda=True, bf16=bool(torch.cuda.is_bf16_supported()), card=torch.cuda.get_device_name())
+    out.update(cuda=True, bf16=bool(torch.cuda.is_bf16_supported(including_emulation=False)), card=torch.cuda.get_device_name())
     try:
         import bitsandbytes as bnb
         layer = bnb.nn.Linear4bit(64, 64, compute_dtype=torch.float16, quant_type="nf4").to("cuda")

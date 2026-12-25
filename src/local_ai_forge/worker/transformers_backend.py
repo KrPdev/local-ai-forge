@@ -54,7 +54,7 @@ def _precision(recipe: dict[str, Any], device: str) -> str:
 
     if recipe.get("precision", "auto") != "auto":
         return recipe["precision"]
-    return ("bf16" if torch.cuda.is_bf16_supported() else "fp16") if device == "cuda" else "fp32"
+    return ("bf16" if torch.cuda.is_bf16_supported(including_emulation=False) else "fp16") if device == "cuda" else "fp32"
 
 
 def _load(path: Path, device: str, precision: str, quantized: bool = False):

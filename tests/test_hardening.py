@@ -4,10 +4,12 @@ import hashlib
 import http.client
 import json
 import os
+import re
 import struct
 import threading
 import time
 import zipfile
+from pathlib import Path
 
 import pytest
 
@@ -417,3 +419,10 @@ def test_training_libraries_can_never_fetch_code_from_the_hub(tmp_path, monkeypa
     for kind in ("train", "evaluate", "verify", "fetch_model"):
         made = protocol.clean_environment(tmp_path, kind)
         assert made["USE_HUB_KERNELS"] == "NO" and made["HF_HUB_OFFLINE"] == "1"
+
+
+def test_an_older_card_is_not_believed_to_have_bf16():
+    """Found on a Tesla T4: PyTorch answers yes when it only emulates the format, then the training fails."""
+    worker = Path(protocol.__file__).parents[1] / "worker"
+    calls = re.findall(r"is_bf16_supported\(([^)]*)\)", "".join((worker / n).read_text(encoding="utf-8") for n in ("install.py", "transformers_backend.py")))
+    assert calls == ["including_emulation=False"] * 2
