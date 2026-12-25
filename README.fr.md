@@ -10,8 +10,8 @@ modèle n'a jamais vus, et exporte l'adaptateur avec ses mesures, sa recette et 
 
 ![Évaluation de Qwen2.5-0.5B sur une RTX 4060 : verdict, intervalle et critères](docs/images/evaluation-fr.jpg)
 
-> **Version candidate 0.1.0rc1.** Tout le parcours fonctionne sous Windows avec un modèle publié, sur une carte graphique de 8 Go, sur un seul ordinateur.
-> Sous Linux, seule la simulation est testée. Voir [ce qui est prouvé](#ce-qui-est-prouvé), et ce qui ne l'est pas.
+> **Version candidate 0.1.0rc1.** Tout le parcours fonctionne avec un modèle publié sur deux cartes graphiques : une RTX 4060 sous Windows et une Tesla T4 sous
+> Linux. Un seul modèle et une seule tâche ont été essayés. Voir [ce qui est prouvé](#ce-qui-est-prouvé), et ce qui ne l'est pas.
 
 ## L'essayer en une minute
 
@@ -65,7 +65,8 @@ Mesuré le 24 décembre 2026 sur un seul ordinateur : Windows 11, Ryzen 5 5500, 
 | LoRA avec Qwen2.5-0.5B-Instruct sur une RTX 4060 : téléchargement, entraînement, évaluation, export | Testé une fois |
 | QLoRA (4 bits) avec le même modèle | Testé une fois : de 4 à 21 sur 72, deux garde-fous en échec |
 | Un gain démontré sur un modèle publié : de 5 à 28, 30 et 30 verdicts justes sur 72 avec trois graines | Tous les intervalles sont au-dessus de +15 points. Une graine sur trois échoue à un garde-fou. |
-| La même chose sur un autre ordinateur, une autre carte ou un autre système | **Non testé** |
+| La même recette sous Linux avec une Tesla T4 (Google Colab) : de 3 à 27 sur 72 | Testé une fois, un garde-fou en échec |
+| Autres cartes NVIDIA | **Non testé** |
 | macOS : simulation et serveur de l'interface | 459 tests automatiques réussis sur une machine de GitHub. Jamais essayé par une personne. |
 | macOS : entraînement | Non disponible |
 | Modèles autres que Qwen2, par exemple de type Llama | **Non testé** |

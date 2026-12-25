@@ -43,7 +43,7 @@ project has used it yet.
 | Criteria fixed before the training | PASS | Hashed with the training job |
 | MIT code, separate notices, English and French README, tutorials, screenshots | PASS | Screenshots come from the running application |
 | Continuous integration | PARTIAL | Windows and Ubuntu green with Python 3.11 and 3.14. macOS green with 3.11; with 3.14, GitHub had no machine available at the first attempt. |
-| Other graphics cards, other computers | NOT TESTED | Training on macOS does not exist and is refused with a message |
+| Other graphics cards, other computers | PARTIAL | A Tesla T4 on Linux gives 3 to 27 of 72, after the correction of a defect that stopped every card without BF16. Training on macOS does not exist and is refused with a message |
 | Portable Windows package | FAIL | Not done (P1). Python must be installed. |
 | Comparison with Unsloth, Axolotl or LLaMA-Factory on speed or quality | NOT TESTED | No claim is made |
 
@@ -52,14 +52,14 @@ project has used it yet.
 To learn how fine-tuning is measured, or to check whether a narrow task is worth an adapter: yes. The numbers can be recomputed from plain files, and the tool said "with
 regressions" about its own flagship example.
 
-To produce a model for real users: not yet. The best result so far is right 39% of the time, comes from one run with one seed on one computer, and is beaten by 78 lines
+To produce a model for real users: not yet. The best results so far are right 42% of the time, for one task and one model, and are beaten by 78 lines
 of rules on new situations. The interest is the measure, not this model.
 
 ## Weak points, by order of importance
 
-1. **One recipe, one task, one computer.** Three seeds agree on the gain (28, 30 and 30 of 72), but one of them fails the safeguard on false proofs.
+1. **One recipe, one task, one model.** Three seeds and a second card agree on the gain (28, 30, 30 and 27 of 72), but two of these four runs fail the safeguard on false proofs.
 2. The corpus, the policy and the rules come from the same author. A second author would find missing situations.
-3. Contradictory evidence is never recognised by the adapter (0 of 9), and false proofs remain above the limit.
+3. Contradictory evidence is almost never recognised (0, 0 and 1 of 9 with the three seeds), and false proofs stay close to the limit, on both sides of it.
 4. The evaluation is slow, because it asks one question at a time.
 5. On the graphics card, two trainings with the same seed differ slightly: the recipe alone does not give the adapter back.
 6. The interface has no automatic test in a browser. That is how invisible buttons went unnoticed.

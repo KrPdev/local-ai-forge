@@ -118,6 +118,26 @@ Seeds 1 and 2 were chosen before any result. The first training with seed 2 was 
 The gain on the test set does not depend on one lucky seed. The safeguard on false proofs is close to its limit of 5%: it fails once in three. On new situations every seed stays below
 the hand-written rules (16 of 44). The test set was used four times in all, QLoRA included; no recipe was changed after a result. A separate script found the same counts for every run.
 
+## Another card and Linux: Tesla T4 on Google Colab, 2026-12-25
+
+Everything ran with the command line, from the public repository: automatic tests (all passed, 3 skipped), environment (3.32 GB, 80 s), verified download of the model, and the recipe of
+the first run with its seed.
+
+**The first attempt failed, and it was our defect.** PyTorch says that this card supports BF16, but it only emulates it, and the training stopped at its first step. The same would
+probably happen on most NVIDIA cards older than the RTX 30 series. FP16 is now used on them, with a test. The rest was measured after this correction.
+
+| Contender | Test | Out of distribution | General questions |
+|---|---|---|---|
+| Base model | 3 of 72 | 1 of 44 | 22 of 24 |
+| Base model + long prompt | 11 of 72 | 7 of 44 | not measured |
+| Base model + adapter | 27 of 72 | 14 of 44 | 22 of 24 |
+
+Difference 33.3 points, 95% interval 19.4 to 48.6. "Improved, with regressions": 5 false proofs of 72, above the limit. The base model does not answer exactly like on the RTX 4060,
+because the precision is not the same. A separate script found the same counts from the raw answers.
+
+Also checked there: a clean stop asked from a second terminal (checkpoint saved at step 32), its resume, and the export (3 of 3 texts identical). QLoRA: training in 282 s and export
+verified, not evaluated. Peak graphics memory 1.07 GB with LoRA and 0.55 GB with QLoRA, for estimates of 1.85 and 1.32 GB: on Linux the estimate is clearly too high.
+
 ## Interface
 
 axe-core on 12 pages in two themes, and on the deletion dialog, after the last changes: no violation of WCAG 2.2 A or AA, nor of its good practices. No horizontal overflow at
@@ -151,4 +171,4 @@ following run passed with Python 3.11.
 
 ## Not tested
 
-A clean stop on a graphics card since the correction above, a memory shortage during a training on a card, another card or computer, models other than Qwen2, Linux with a graphics card.
+A memory shortage during a training on a card, a model other than Qwen2, a graphics card on Linux outside a rented machine, cards other than the RTX 4060 and the Tesla T4.

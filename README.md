@@ -10,8 +10,8 @@ has never seen, and exports the adapter with its measures, its recipe and the fi
 
 ![Evaluation of Qwen2.5-0.5B on an RTX 4060: verdict, interval and criteria](docs/images/evaluation.jpg)
 
-> **Release candidate 0.1.0rc1.** The whole path works on Windows with a published model on an 8 GB graphics card, on one computer. On Linux only the
-> simulation is tested. See [what is proven](#what-is-proven), and what is not.
+> **Release candidate 0.1.0rc1.** The whole path works with a published model on two graphics cards: an RTX 4060 on Windows and a Tesla T4 on Linux. One model and one
+> task were tried. See [what is proven](#what-is-proven), and what is not.
 
 ## Try it in one minute
 
@@ -63,7 +63,8 @@ Measured on 2026-12-24 on one computer: Windows 11, Ryzen 5 5500, 17 GB of memor
 | LoRA with Qwen2.5-0.5B-Instruct on an RTX 4060: download, training, evaluation, export | Tested once |
 | QLoRA (4 bits) with the same model | Tested once: 4 to 21 of 72, two failed safeguards |
 | A demonstrated gain on a published model: 5 to 28, 30 and 30 right verdicts of 72 with three seeds | Every interval is above +15 points. One seed of three fails a safeguard. |
-| The same on another computer, card or operating system | **Not tested** |
+| The same recipe on Linux with a Tesla T4 (Google Colab): 3 to 27 of 72 | Tested once, one failed safeguard |
+| Other NVIDIA cards | **Not tested** |
 | macOS: simulation and interface server | 459 automatic tests pass on a GitHub machine. Never tried by a person. |
 | macOS: training | Not available |
 | Models other than Qwen2, such as Llama types | **Not tested** |
