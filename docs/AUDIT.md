@@ -57,7 +57,7 @@ of rules on new situations. The interest is the measure, not this model.
 
 ## Weak points, by order of importance
 
-1. **One run, one seed, one computer.** The interval covers the choice of the examples, not the chance of the training.
+1. **One recipe, one task, one computer.** Three seeds agree on the gain (28, 30 and 30 of 72), but one of them fails the safeguard on false proofs.
 2. The corpus, the policy and the rules come from the same author. A second author would find missing situations.
 3. Contradictory evidence is never recognised by the adapter (0 of 9), and false proofs remain above the limit.
 4. The evaluation is slow, because it asks one question at a time.
@@ -76,7 +76,7 @@ resume, evaluation against prompt, rules and closest example, report, export, im
 | Mission | Done when | Suggested to |
 |---|---|---|
 | Browser tests of the seven stages (Playwright), in the continuous integration | A hidden button makes a test fail | Codex |
-| Three seeds for the same recipe, reported together | The report shows the spread between trainings | Codex |
+| Show several seeds together in the application | The report shows the spread between trainings, now done by hand | Codex |
 | Evaluation in batches, with proof that the texts are identical | Same texts, at least 3 times faster | Codex |
 | 60 new test families written by another author | Corpus 1.2.0, new fingerprint, rules unchanged | A person, or Gemini with a human check |
 | GGUF export with a new evaluation after conversion | The converted file is evaluated like the adapter | Codex |

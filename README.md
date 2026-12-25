@@ -62,7 +62,7 @@ Measured on 2026-12-24 on one computer: Windows 11, Ryzen 5 5500, 17 GB of memor
 | Refusal of damaged data, models, checkpoints and exports | Tested |
 | LoRA with Qwen2.5-0.5B-Instruct on an RTX 4060: download, training, evaluation, export | Tested once |
 | QLoRA (4 bits) with the same model | Tested once: 4 to 21 of 72, two failed safeguards |
-| A demonstrated gain on a published model: 5 to 28 right verdicts of 72, interval +15 to +49 points, **with one failed safeguard** | First seed. A second one gives 5 to 30, with no failed safeguard. |
+| A demonstrated gain on a published model: 5 to 28, 30 and 30 right verdicts of 72 with three seeds | Every interval is above +15 points. One seed of three fails a safeguard. |
 | The same on another computer, card or operating system | **Not tested** |
 | macOS: simulation and interface server | 459 automatic tests pass on a GitHub machine. Never tried by a person. |
 | macOS: training | Not available |

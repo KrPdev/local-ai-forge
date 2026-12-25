@@ -64,7 +64,7 @@ Mesuré le 24 décembre 2026 sur un seul ordinateur : Windows 11, Ryzen 5 5500, 
 | Refus des données, modèles, points de reprise et exports abîmés | Testé |
 | LoRA avec Qwen2.5-0.5B-Instruct sur une RTX 4060 : téléchargement, entraînement, évaluation, export | Testé une fois |
 | QLoRA (4 bits) avec le même modèle | Testé une fois : de 4 à 21 sur 72, deux garde-fous en échec |
-| Un gain démontré sur un modèle publié : de 5 à 28 verdicts justes sur 72, intervalle de +15 à +49 points, **avec un garde-fou en échec** | Première graine. Une seconde donne de 5 à 30, sans garde-fou en échec. |
+| Un gain démontré sur un modèle publié : de 5 à 28, 30 et 30 verdicts justes sur 72 avec trois graines | Tous les intervalles sont au-dessus de +15 points. Une graine sur trois échoue à un garde-fou. |
 | La même chose sur un autre ordinateur, une autre carte ou un autre système | **Non testé** |
 | macOS : simulation et serveur de l'interface | 459 tests automatiques réussis sur une machine de GitHub. Jamais essayé par une personne. |
 | macOS : entraînement | Non disponible |

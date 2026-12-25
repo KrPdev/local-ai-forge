@@ -105,7 +105,18 @@ Same recipe and criteria, seed 1, chosen before any result. Third use of the tes
 
 Difference 34.7 points, 95% interval 19.4 to 48.6. Verdict: `improved`. Failed criteria: none. False proofs: 2 of 72. Uses of the test set: 3.
 
-Two seeds are not enough to give a spread. Seed 2 is prepared and was not evaluated.
+### Three seeds together
+
+Seeds 1 and 2 were chosen before any result. The first training with seed 2 was cut by the computer being switched off; it was started again from zero on 2026-12-25. Every run is here.
+
+| Seed | Base | Adapter, test | 95% interval of the gain | False proofs | Out of distribution | General | Verdict |
+|---|---|---|---|---|---|---|---|
+| 20261224 | 5 of 72 | 28 of 72 | 15.3 to 48.6 | 5 of 72 | 13 of 44 | 22 of 24 | improved, with regressions |
+| 1 | 5 of 72 | 30 of 72 | 19.4 to 48.6 | 2 of 72 | 9 of 44 | 23 of 24 | improved |
+| 2 | 5 of 72 | 30 of 72 | 19.4 to 50.0 | 3 of 72 | 12 of 44 | 22 of 24 | improved |
+
+The gain on the test set does not depend on one lucky seed. The safeguard on false proofs is close to its limit of 5%: it fails once in three. On new situations every seed stays below
+the hand-written rules (16 of 44). The test set was used four times in all, QLoRA included; no recipe was changed after a result. A separate script found the same counts for every run.
 
 ## Interface
 
@@ -140,4 +151,4 @@ following run passed with Python 3.11.
 
 ## Not tested
 
-A clean stop on a graphics card since the correction above, a memory shortage during a training on a card, a third seed, another card or computer, models other than Qwen2, Linux with a graphics card.
+A clean stop on a graphics card since the correction above, a memory shortage during a training on a card, another card or computer, models other than Qwen2, Linux with a graphics card.

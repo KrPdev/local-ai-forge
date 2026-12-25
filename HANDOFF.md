@@ -28,7 +28,7 @@ The repository `KrPdev/local-ai-forge` is on GitHub and public since 2026-12-25,
 
 1. The missions listed at the end of `docs/AUDIT.md`. The first one, browser tests, would have caught the worst defect of the interface.
 2. Do not train again to pass the failed safeguard and keep the best result: the test set would lose its value. Change the recipe if there is a reason, and count the attempts.
-3. The project "Graine 2" in `D:\LocalAIForge` (seed 2) was interrupted during its training. Train it again, evaluate it, and record the result whatever it is.
+3. Three seeds are recorded in the test report. The next real progress needs new test families, not more runs on the same test set.
 
 ## Decisions that shape the code
 
